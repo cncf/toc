@@ -4,8 +4,8 @@ Technical chapter: [Chapter 02](../02_Protocol_and_Communication_Interoperabilit
 Stream owner: Moeez Khan (@MuhammadMoeezKhan), Independent; volunteered in `#initiative-distributed-agentic-systems` on November 5, 2026, lazy consensus to November 9
 Team: Moeez Khan (@MuhammadMoeezKhan), owner, confirmed; Aman Singh (@amansinghoriginal), contributor, confirmed; three contributor seats open (see section 2)
 Status: scoping
-Last updated: 2026-11-19
-Next walkthrough: November 19, 2026 session
+Last updated: 2026-11-28
+Next walkthrough: December 3, 2026 session
 
 ## 1. Purpose and intended outcome
 
@@ -38,7 +38,7 @@ The chapter does not design protocols. It describes what the specifications defi
 | Open seat | AP2 or agent payments; registries and naming (MCP Registry, ANS, IETF DAWN) | AP2 column; discovery and naming patterns | Open |
 
 - Missing expertise or perspectives: A2A implementation experience; AP2 or agent-payments practice; registry and naming (MCP Registry, ANS, IETF DAWN); and practitioners running MCP or A2A in production on Kubernetes. Cross-stream reviewers from gateway, runtime, state, and governance.
-- Recruitment action: the owner posted a call in `#initiative-distributed-agentic-systems` on November 12, 2026, with a first task per area, and asks practitioners who share use cases through the [use-case template](../use-cases/TEMPLATE.md) to review the comparison. Checkpoint: contributors named by the December 3 session.
+- Recruitment action: the owner posted a call in `#initiative-distributed-agentic-systems` on November 12, 2026, with a first task per area, and asks practitioners who share use cases through the [use-case template](../use-cases/TEMPLATE.md) to review the comparison. Checkpoint: contributors named by the December 17 session.
 - How to join: reply in `#initiative-distributed-agentic-systems` or comment on this plan's pull request with the area you would like to take.
 - First task for a new contributor: take one row of the responsibility comparison (for example, how A2A 1.0 and MCP 2026-07-28 represent a failed or interrupted call) and fill it from the primary specification, with section references and anything the specification leaves unsaid. About an hour; the draft table lives in the working document.
 
@@ -52,7 +52,7 @@ Only people who have agreed are listed, by GitHub handle so they are notified of
 - Single-cluster baseline: Kubernetes Service DNS and EndpointSlices give endpoint discovery, not capability discovery. The baseline is agents and tool servers as workloads in one cluster, reached directly or through a gateway.
 - Multi-cluster, edge, or disconnected considerations: cross-cluster naming and trust (ANS v2, IETF DAWN), registry unavailability, and static registration for air-gapped sites. Recorded as later investigations; the Agentic Standards already flag the air-gap case.
 - Boundaries with other streams (proposed leads, to agree with each owner):
-  - Gateway (chapter 03): protocol describes what each specification says about streams, sessions, headers, and reconnection; gateway leads on routing, affinity, and proxy behavior. MCP 2026-07-28's removal of `Mcp-Session-Id` and its new `Mcp-Method` and `Mcp-Name` headers affect both chapters.
+  - Gateway (chapter 03): protocol describes what each specification says about streams, sessions, headers, reconnection, and errors; gateway leads on routing, affinity, retries, timeouts, drain, and proxy behavior (as proposed in #2378). MCP 2026-07-28's removal of `Mcp-Session-Id` and its new `Mcp-Method` and `Mcp-Name` headers affect both chapters.
   - Runtime (chapter 04): runtime leads on who registers and deregisters an agent as Pods come and go; protocol covers what registration metadata contains and how clients learn it changed.
   - State (chapter 05): state leads on durable deduplication and checkpoints; protocol covers what each protocol offers for duplicate detection and retries (for example, A2A `messageId` and MCP request re-issue rules).
   - Governance (chapter 06): governance leads on identity, authorization enforcement, and per-call evidence (6a); protocol covers the security schemes, card signing, and mandates the specifications define.
@@ -94,16 +94,16 @@ Targets below are the owner's own; contributor targets are agreed with them befo
 
 | Milestone / output | Responsible contributor(s) | Target checkpoint | Status | Issue / PR |
 |---|---|---|---|---|
-| Initial scope and team plan | Moeez Khan | November 19, 2026 session | In review | This pull request |
-| Chapter 02 bullet outline and draft responsibility comparison | Moeez Khan; reviewers to agree | Outline November 19; comparison reviewed December 3 | In progress | Working document tab; issue to create after November 19 |
-| Discovery, validation, and failure patterns on the shared scenario | Moeez Khan; contributors to agree | December 17, 2026 | Planned | Issues to create after November 19 |
+| Initial scope and team plan | Moeez Khan | December 3, 2026 session (November 19 was cancelled) | In review | This pull request |
+| Chapter 02 bullet outline and draft responsibility comparison | Moeez Khan; reviewers to agree | Outline December 3; comparison reviewed December 17 | In progress | Working document tab; issue to create after December 3 |
+| Discovery, validation, and failure patterns on the shared scenario | Moeez Khan; contributors to agree | December 17, 2026 | Planned | Issues to create after December 3 |
 | First useful chapter draft | Moeez Khan; contributors to agree | January 14, 2027 session | Planned | PR to chapter 02 |
 | Architecture and gap-analysis inputs | Moeez Khan; with chapter 07 (Aman Singh) and the chapter 08 owner, to agree | January 28, 2027 | Planned | Not yet created |
 | Cross-stream review and integration | Moeez Khan; affected stream owners | February 2027 sessions; chapter final before the v0.1 release review, ahead of KubeCon + CloudNativeCon Europe, March 2027 | Planned | Not yet created |
 
 Drafting through December happens in a tab of the [working document](https://docs.google.com/document/d/1bRWy8vhke16mMhpPlEE_Dv71fTmkRWG-4Cy1hdTHUb0/edit) so contributors can comment freely. The reviewed result moves into the chapter file by pull request from January.
 
-## 6. Current biweekly walkthrough: November 19, 2026
+## 6. Current biweekly walkthrough: December 3, 2026
 
 - What changed or did we learn? An owner volunteered on November 5 and this plan opened. The protocol table at the November 8 Maintainer Summit asked: "When an agent in your cluster calls a tool or another agent over MCP or A2A, how does it know what it's allowed to call, and whether a call that timed out actually ran?" Answers will be added when shared.
 - What concrete material can we walk through? The chapter 02 bullet outline and a draft responsibility comparison, plus the shared scenario: the coordinator finds the specialist through its Agent Card and calls an MCP tool whose response is lost. What does each specification say happens next?
@@ -112,7 +112,7 @@ Drafting through December happens in a tab of the [working document](https://doc
   - Should AP2 get its own short section or a note, given payments sit outside the shared scenario?
   - Is Open Responses in chapter 02's scope beyond a positioning note?
 - What is blocked, and what help is needed? Contributors for A2A, AP2, and registry and naming; practitioner reviewers.
-- What will we bring to the next meeting? The comparison reviewed by at least one contributor per protocol column (owner; December 3).
+- What will we bring to the next meeting? The comparison reviewed by at least one contributor per protocol column (owner; December 17).
 - Related issues, PRs, or meeting notes: [creation issue #1746](https://github.com/cncf/toc/issues/1746); [chapter 07 skeleton, #2367](https://github.com/cncf/toc/pull/2367); [6a outline, #2369](https://github.com/cncf/toc/pull/2369).
 
 ## 7. Findings and integration: develop progressively
@@ -121,8 +121,8 @@ No findings are established yet. The rows below are candidate investigations dra
 
 | Finding / pattern / open gap | Evidence and limitations | Related streams / coordination needed | Destination / next action |
 |---|---|---|---|
-| Session-based routing assumptions are version-dependent | MCP 2026-07-28 changelog removes protocol sessions and `Mcp-Session-Id`; documented only | Gateway (lead) | Agree wording with chapter 03 |
-| Neither MCP nor A2A requires an idempotency key for side-effecting calls | A2A 1.0 section 3.3.1: agents "may utilize the messageId to detect duplicate messages"; MCP 2026-07-28: a client re-issues a request lost on a broken stream "as a new request with a new request ID"; documented only | State, governance (6a attempt identity) | Investigate with fault scenarios; candidate chapter 08 interoperability gap |
+| Session-based routing assumptions are version-dependent | MCP 2026-07-28 changelog removes protocol sessions and `Mcp-Session-Id`; documented only | Gateway (lead) | Agree wording with chapter 03 (framing text proposed in #2378) |
+| Neither MCP nor A2A requires an idempotency key for side-effecting calls | A2A 1.0 section 3.3.1: agents "may utilize the messageId to detect duplicate messages"; MCP 2026-07-28: a client re-issues a request lost on a broken stream "as a new request with a new request ID"; documented only | State, governance (6a attempt identity), gateway (retry rules, #2378) | Investigate with fault scenarios; candidate chapter 08 interoperability gap |
 | Capability metadata is self-declared | A2A Agent Cards can be signed (JWS) for authenticity, which does not establish behavior; MCP tool annotations are hints to treat as untrusted unless the server is trusted; documented only | Governance | Investigate; decide whether this is guidance or a gap |
 | No Kubernetes-native capability registry; several registry designs coexist | Kubernetes Services, MCP Registry generic API, AGNTCY Directory, custom resources; documented only | Runtime (registration lifecycle) | Pattern comparison for chapter 02; possible gap |
 
