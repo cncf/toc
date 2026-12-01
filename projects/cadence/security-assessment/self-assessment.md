@@ -39,7 +39,7 @@ Provide the list of links to existing security documentation for the project. Yo
 
 | Doc | url |
 | :---- | :---- |
-| Security file | [Standard SECURITY.md](https://github.com/cadence-workflow/cadence/security/policy)  |
+| Security file | [Security Policy](https://github.com/cadence-workflow/cadence/security/policy), used by default in all Cadence repositories. |
 | Default and optional configs | [TLS & mTLS](https://cadenceworkflow.io/docs/concepts/mutual-tls/#implementing-mtls-in-cadence)  [Identity with Cadence](https://cadenceworkflow.io/docs/tech-review/day-0-planning/design/iam/#who-talks-to-cadence-and-how-they-identify)  |
 
 ### Overview 
@@ -107,7 +107,7 @@ Cadence’s actions are networking calls between two actors, typically resulting
     * Storing the state of a Workflow  
     * Writing data to an internal task queue.
 
-[![][Cadence Security Diagram]](./images/cadence_security_diagram.png)
+[![Cadence Security Diagram](./images/cadence_security_diagram.png)](./images/cadence_security_diagram.png)
 
 #### Goals
 
