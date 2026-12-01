@@ -23,8 +23,6 @@
 
 ### Metadata
 
-A table at the top for quick reference information, later used for indexing.
-
 |  |  |
 | :---- | :---- |
 | Assessment Stage | Incomplete |
@@ -34,8 +32,6 @@ A table at the top for quick reference information, later used for indexing.
 | SBOM | Cadence and its clients do not ship with an SBOM. Generation of an SBOM with clients is  |
 
 #### Security links
-
-Provide the list of links to existing security documentation for the project. You may use the table below as an example:
 
 | Doc | url |
 | :---- | :---- |
