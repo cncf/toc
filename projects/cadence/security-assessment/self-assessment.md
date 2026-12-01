@@ -107,7 +107,7 @@ Cadence’s actions are networking calls between two actors, typically resulting
     * Storing the state of a Workflow  
     * Writing data to an internal task queue.
 
-[![][image1]]()
+[![][Cadence Security Diagram]](./images/cadence_security_diagram.png)
 
 #### Goals
 
