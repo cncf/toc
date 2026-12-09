@@ -6,20 +6,20 @@
 
 ### Table of contents
 
-* [Metadata](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#metadata)  
-  * [Security links](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#security-links)  
-* [Overview](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#overview)  
-  * [Actors](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#actors)  
-  * [Actions](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#actions)  
-  * [Background](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#background)  
-  * [Goals](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#goals)  
-  * [Non-goals](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#non-goals)  
-* [Self-assessment use](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#self-assessment-use)  
-* [Security functions and features](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#security-functions-and-features)  
-* [Project compliance](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#project-compliance)  
-* [Secure development practices](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#secure-development-practices)  
-* [Security issue resolution](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#security-issue-resolution)  
-* [Appendix](https://github.com/cncf/tag-security/blob/main/community/assessments/guide/self-assessment.md#appendix)
+* [Metadata](#metadata)  
+  * [Security links](#security-links)  
+* [Overview](#overview)  
+  * [Actors](#actors)  
+  * [Actions](#actions)  
+  * [Background](#background)  
+  * [Goals](#goals)  
+  * [Non-goals](#non-goals)  
+* [Self-assessment use](#self-assessment-use)  
+* [Security functions and features](#security-functions-and-features)  
+* [Project compliance](#project-compliance)  
+* [Secure development practices](#secure-development-practices)  
+* [Security issue resolution](#security-issue-resolution)  
+* [Appendix](#appendix)
 
 ### Metadata
 
@@ -29,7 +29,7 @@
 | Software | [cadence](http://github.com/cadence-workflow/cadence), [cadence-java-client](https://github.com/cadence-workflow/cadence-java-client), [cadence-python-client](https://github.com/cadence-workflow/cadence-python-client), [cadence-go-client](https://github.com/cadence-workflow/cadence-go-client), [starlark-worker](https://github.com/cadence-workflow/starlark-worker)   |
 | Security Provider | No, the primary function of cadence is not security.  |
 | Languages | Go, with clients in go, java, python, and starlark.  |
-| SBOM | Cadence and its clients do not ship with an SBOM. Generation of an SBOM with clients is  |
+| SBOM | Cadence and its clients do not ship with an SBOM. Generation of an SBOM with clients has been added to our backlog. |
 
 #### Security links
 
@@ -162,7 +162,7 @@ Cadence does not document meeting any specific compliance standards.
 
 #### Development Pipeline
 
-All source code is maintained publicly in GitHub across multiple repositories \- one for the [core cadence product](http://github.com/cadence-workflow/cadence), one for [type definitions](https://github.com/cadence-workflow/cadence-idl), and one for each provided cadence SDK. When contributing to cadence users are required to follow our common [pull request conventions](https://cadenceworkflow.io/community/how-to-contribute/pull-request-conventions/) and the [contributing.md](http://contributing.md) file for that repository. 
+All source code is maintained publicly in GitHub across multiple repositories \- one for the [core cadence product](http://github.com/cadence-workflow/cadence), one for [type definitions](https://github.com/cadence-workflow/cadence-idl), and one for each provided cadence SDK. When contributing to cadence users are required to follow our common [pull request conventions](https://cadenceworkflow.io/community/how-to-contribute/pull-request-conventions/) and the CONTRIBUTING.md file for that repository. 
 
 Changes are first tested locally via unit and integration tests. Once pushed to github the unit tests, automated integration tests, and checks are run on each PR:
 
