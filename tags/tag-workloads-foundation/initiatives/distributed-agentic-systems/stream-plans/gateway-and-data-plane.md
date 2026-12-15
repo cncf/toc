@@ -4,8 +4,8 @@ Technical chapter: [Chapter 03](../03_Gateway_and_Data_Plane.md)
 Stream owner: Akanksha Trehun (@magic-peach), as recorded in the [initiative README](../README.md#workstreams)
 Team: Akanksha Trehun (@magic-peach), owner, confirmed; contributor seats open (see section 2)
 Status: scoping
-Last updated: 2026-11-27
-Next walkthrough: December 3, 2026 session
+Last updated: 2026-12-15
+Next walkthrough: December 17, 2026 session
 
 ## 1. Purpose and intended outcome
 
@@ -38,7 +38,7 @@ The Gateway API Inference Extension covers the first: an InferencePool, and an e
   - So a gateway's idle timeout, rollout or drain cancels work under one protocol and is harmless under the other.
 - *Retry safety is in the payload, not the HTTP method.* Every MCP call is a POST. `tools/list` is safe to retry; a side-effecting `tools/call` is not. MCP has no idempotency key, and tool annotations such as `idempotentHint` are untrusted hints.
 - *The fields policy needs move between versions and bindings.*
-  - MCP 2026-07-28 mirrors the method and tool name into headers; 2025-11-25 does not.
+  - MCP 2026-07-28 mirrors the method and tool name into headers, and a server can have clients mirror primitive tool parameters into `Mcp-Param-*` headers; 2025-11-25 does neither.
   - A2A's REST binding puts the operation and task ID in the URL path, its gRPC binding in the gRPC method, and its JSON-RPC binding only in the body.
 - *Long-lived interactions outlive the connections that carry them.* Examples are MCP tasks, A2A tasks, `subscriptions/listen` streams and MRTR round-trips. The gateway sees many short exchanges about one piece of work.
 - *Credentials can't be forwarded.* MCP servers "MUST NOT accept or transit any other tokens", and tokens are audience-bound (RFC 8707). A gateway that aggregates tool servers is a client to each of them, not a pass-through.
@@ -145,7 +145,7 @@ Only people who have agreed are listed, by GitHub handle.
 | Source / project | Relevant section or capability | Why it matters / question informed | Version / date and evidence limitations |
 |---|---|---|---|
 | [Cloud Native Agentic Standards](https://www.cncf.io/blog/2026/03/23/cloud-native-agentic-standards/) | Inference availability; control and communication | Baseline to reference, not restate | Published March 23, 2026; assesses inference traffic, so agent and tool traffic are assessed here separately |
-| [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28), Streamable HTTP transport | Stateless requests; `Mcp-Method` and `Mcp-Name` headers with header-body validation (`HeaderMismatch`, -32020); GET stream removed in favour of `subscriptions/listen`; no `Last-Event-ID` resumability; closed stream means cancellation; SSE keep-alive comments and `X-Accel-Buffering: no` | Affinity, header-based routing and policy, stream handling, retry safety | Revision 2026-07-28; documented. Many deployed servers still speak 2025-11-25 (sessions, GET stream, resumability), so both are recorded |
+| [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28), Streamable HTTP transport | Stateless requests; `Mcp-Method` and `Mcp-Name` headers with header-body validation (`HeaderMismatch`, -32020); tool parameters a server marks with `x-mcp-header` mirrored into `Mcp-Param-{name}` headers (Custom Headers from Tool Parameters); GET stream removed in favour of `subscriptions/listen`; no `Last-Event-ID` resumability; closed stream means cancellation; SSE keep-alive comments and `X-Accel-Buffering: no` | Affinity, header-based routing and policy, stream handling, retry safety | Revision 2026-07-28; documented. Many deployed servers still speak 2025-11-25 (sessions, GET stream, resumability), so both are recorded |
 | MCP [Multi Round-Trip Requests](https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr) and [Tasks extension](https://modelcontextprotocol.io/specification/2026-07-28/extensions/tasks/overview) | `input_required` with opaque `requestState`, retried with a new ID; `tasks/get` polling, "durably created" tasks | Whether routing needs affinity for server-to-client requests and long work | 2026-07-28; documented. `tasks/get` has no task-ID header, so a task can be routed by ID only by parsing the body (inferred) |
 | MCP [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) | Token passthrough forbidden; audience validation; RFC 8707 resource indicators | What an aggregating gateway must do for upstream credentials | 2026-07-28; documented. Enforcement and token exchange lead: chapter 06 |
 | [A2A specification](https://a2a-protocol.org/latest/specification/) | Three bindings (JSON-RPC, gRPC, HTTP+JSON/REST; §5.3 method mapping); `A2A-Version` and `A2A-Extensions` as headers (§3.2.6); Subscribe to Task returns the Task first, and streams are independent of the task (§3.1.6, §3.5.2); push notifications at least once, duplicates possible (§4.3); Agent Card caching with `Cache-Control` and `ETag` (§8.6); Send Message "MAY be idempotent" (§3.3.1) | Routability per binding, reconnect behavior, webhook egress, retry safety | 1.0 (v1.0.1, May 28, 2026); documented |
@@ -274,7 +274,7 @@ flowchart TD
     bind -->|JSON-RPC| b2["Method in body only:<br/>body introspection"]
     p -->|"Model call"| inf["InferencePool + endpoint picker<br/>(reads the model from the body)"]
     h & b1 & pth & grpc & b2 --> args{"Policy on arguments<br/>or skill input?"}
-    args -->|yes| body["Body introspection in every case"]
+    args -->|yes| body["Body introspection, except for parameters<br/>a 2026-07-28 server mirrors<br/>into Mcp-Param-* headers"]
 ```
 
 ## 7. Findings and integration: develop progressively
@@ -286,14 +286,14 @@ No findings are established yet. The rows below are candidate investigations dra
 | The chapter 03 framing is version-dependent: session pinning, the push concern and the need for body introspection hold for MCP 2025-11-25, not 2026-07-28 | MCP 2026-07-28 changelog (sessions removed, GET stream replaced by `subscriptions/listen`, MRTR); Streamable HTTP "Standard Request Headers"; documented only | Protocol (agree wording) | Replace the outline's framing bullet (proposed text below) |
 | Closing a stream cancels an MCP request but not an A2A task, so gateway timeouts, rollouts and drains need per-protocol guidance | MCP Streamable HTTP, Cancellation; A2A §3.5.2; documented only | Runtime (termination), state | Disconnect walkthrough; candidate chapter 08 gap: no standard drain behavior for long-lived streams (to verify against Gateway API and implementations) |
 | A gateway can't tell a safe MCP retry from an unsafe one by HTTP method; it can by the `Mcp-Method` header (2026-07-28 only) | All MCP calls are POST; no idempotency key; `idempotentHint` is an untrusted hint; HTTPRoute retry is Standard in v1.7.0; documented only | Protocol, state (deduplication), governance (6a R1 attempt identity) | Guidance: a rule matching `Mcp-Method: tools/call` with no retry. Shared chapter 08 gap with chapter 02: no idempotency key |
-| What policy can see depends on protocol version and binding | MCP header mirroring; A2A §5.3 method mapping (REST path, gRPC method, JSON-RPC body); no Gateway API match on body fields; documented only | Governance (enforcement) | Enforcement-point comparison; candidate chapter 08 gap: no portable body-field match (Gateway API, kube-agentic-networking) |
+| What policy can see depends on protocol version and binding | MCP header mirroring (`Mcp-Method`, `Mcp-Name`, `Mcp-Param-*`); A2A §5.3 method mapping (REST path, gRPC method, JSON-RPC body); no Gateway API match on body fields; documented only | Governance (enforcement) | Enforcement-point comparison; candidate chapter 08 gap: no portable body-field match (Gateway API, kube-agentic-networking) |
 | Long-running operations need a shared store, not gateway affinity | MCP tasks "durably created", `tasks/get` has no task-ID header; A2A Subscribe to Task returns the current Task first; MRTR `requestState` is designed to avoid stateful load balancing; documented and partly inferred | State (lead) | Pattern guidance; confirm with the state owner |
 | An aggregating MCP gateway is a client to each upstream, not a forwarder | MCP authorization: no token passthrough, audience validation, RFC 8707; documented only | Governance (token exchange) | Pattern 2 failure and trust notes |
 | kube-agentic-networking `AccessPolicy` assumes MCP 2025-11-25 base methods and matches only `params.name` | `api/v1alpha1/accesspolicy_types.go`, v0.2.0; documented only | Governance | Raise upstream with evidence; don't record as a gap until maintainers respond |
 | Session persistence is Experimental and moved to `XBackend` in v1.7.0; it's needed only for MCP 2025-11-25 | Gateway API v1.7.0 release notes; GEP-1619; documented only | None | Probably guidance, not a gap; confirm |
 | Push notifications are webhook egress from the agent, at least once and possibly duplicated | A2A §3.5.1, §4.3; documented only | Governance (egress policy), state (idempotent processing) | Pattern 3 note |
 
-**Proposed replacement for the chapter 03 framing bullet** (to agree with the protocol owner): "The waypoint-style, sidecarless L7 architecture transfers to agent traffic, and what the proxy must understand depends on protocol version and binding. With MCP 2026-07-28, the method and tool name are in headers, servers reject a header that doesn't match the body, and no affinity is needed. With MCP 2025-11-25, affinity keys on `Mcp-Session-Id`, and policy needs JSON-RPC body introspection. Argument-level policy needs the body in both. A closed stream cancels an MCP request but not an A2A task, so retry, timeout and drain policy is set per protocol."
+**Proposed replacement for the chapter 03 framing bullet** (to agree with the protocol owner): "The waypoint-style, sidecarless L7 architecture transfers to agent traffic, and what the proxy must understand depends on protocol version and binding. With MCP 2026-07-28, the method and tool name are in headers, servers reject a header that doesn't match the body, and no affinity is needed. With MCP 2025-11-25, affinity keys on `Mcp-Session-Id`, and policy needs JSON-RPC body introspection. Argument-level policy needs the body in both, except for parameters a 2026-07-28 server mirrors into `Mcp-Param-*` headers. A closed stream cancels an MCP request but not an A2A task, so retry, timeout and drain policy is set per protocol."
 
 For each substantive pattern, the chapter uses: Problem, Context, Approach, Alternatives and trade-offs, Failure behavior, Evidence, Related streams. The three patterns to develop:
 
