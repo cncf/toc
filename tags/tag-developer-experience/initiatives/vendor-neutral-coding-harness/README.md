@@ -4,6 +4,8 @@ https://github.com/cncf/toc/issues/2162
 
 Exploring a vendor-agnostic agentic harness to help CNCF maintainers use AI coding tools without locking their workflows to a single vendor, model, or ecosystem.
 
+Status: completed. TAG Developer Experience evaluated eight CLI coding harnesses and published a blog post and evaluation matrix. The work continues in [#2313](https://github.com/cncf/toc/issues/2313).
+
 ## Initiative description
 
 As CNCF maintainers and contributors gain access to AI-assisted coding tools through OSS and CNCF perks, there's a growing risk of tool sprawl and vendor lock-in. Vendors don't always guarantee how long these subscriptions will last, and maintainers who adopt tools like GitHub Copilot, Claude, or Codex as their primary agentic harness can end up tied to a specific ecosystem.
