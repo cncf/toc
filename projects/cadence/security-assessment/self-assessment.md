@@ -52,16 +52,17 @@ With Cadence, users define Workflows as standard code using the Cadence SDK. The
 
 #### Actors
 
-There are four primary actors:
+There are five primary actors:
 
 * **Clients:** Anything that interacts with Cadence, such as:  
   * Workers: Responsible for executing Workflows and their tasks using the Cadence SDK.  
   * Initiators: Services that start or interact with Workflows  
   * Operators: The Cadence UI on behalf of users, or the Cadence CLI  
   * Other Cadence Clusters: Replication is pull-based, so another cluster may be fetching state  
-* **Cadence Frontend**: Application proxy that clients interact with  
+* **Cadence Frontend:** Application proxy that clients interact with  
 * **Cadence Internal:** Backing microservices (History, Matching, Worker)  
 * **Persistence:** The backing durable storage (Cassandra, MySQL, PostgreSQL, etc.)
+* **Auth Providers:** Upstream providers of AuthN and AuthZ 
 
 Each of these actors are distinct groups of applications that interact via network calls.
 
