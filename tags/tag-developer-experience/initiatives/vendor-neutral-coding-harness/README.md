@@ -31,7 +31,7 @@ Some options to explore include Opencode, Nanocoder, and Pi, along with identify
 
 - [X] **Blog post**: [Choosing a vendor-neutral AI coding harness](https://www.cncf.io/blog/2026/12/07/choosing-a-vendor-neutral-ai-coding-harness/) ([markdown copy](BLOG.md))
 - [X] **Evaluation matrix**: [PDF](https://www.cncf.io/wp-content/uploads/2026/12/Vendor-neutral-coding-harnesses-evaluation-matrix-one-table-per-page.pdf)
-    - Compares Claude Code, Codex, OpenCode, Pi, Goose CLI, Cline, Cursor CLI and Copilot CLI against the blog's criteria. It is a snapshot, not a ranking.
+    - Compares Claude Code, Codex, OpenCode, Pi, Goose CLI, Cline, Cursor CLI and Copilot CLI against the blog's criteria. It is a snapshot, not a ranking. The PDF includes the evaluation methodology.
 - [ ] **Example repo(s)**: carried into the follow-up initiative [#2313](https://github.com/cncf/toc/issues/2313)
 - [ ] **KubeCon maintainer track talk** (optional): not pursued
 
