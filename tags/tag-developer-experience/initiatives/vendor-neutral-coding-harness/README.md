@@ -33,11 +33,11 @@ Some options to explore include Opencode, Nanocoder, and Pi, along with identify
 - [X] **Evaluation matrix**: [PDF](https://www.cncf.io/wp-content/uploads/2026/12/Vendor-neutral-coding-harnesses-evaluation-matrix-one-table-per-page.pdf)
     - Compares Claude Code, Codex, OpenCode, Pi, Goose CLI, Cline, Cursor CLI and Copilot CLI against the blog's criteria. It is a snapshot, not a ranking.
 - [ ] **Example repo(s)**: carried into the follow-up initiative [#2313](https://github.com/cncf/toc/issues/2313)
-- [ ] **KubeCon maintainer track talk** (optional)
+- [ ] **KubeCon maintainer track talk** (optional): not pursued
 
 ## Follow-up
 
-The work continues in [Interoperability best-practices for AI agents harnesses (#2313)](https://github.com/cncf/toc/issues/2313). It covers best practices that let a repository's agent configuration work across as many harnesses as possible.
+The work continues in [Interoperability best-practices for AI agents harnesses (#2313)](https://github.com/cncf/toc/issues/2313). It covers best practices that let a repository's agent configuration work across as many harnesses as possible. It will deliver a shared example repository and a whitepaper on interoperability gaps.
 
 ## Contributors
 
