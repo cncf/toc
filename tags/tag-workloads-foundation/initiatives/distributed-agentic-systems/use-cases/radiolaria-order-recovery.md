@@ -37,7 +37,15 @@ Green restarted the kitchen separately on the Mac. The new process signed a repl
 
 ## Gaps
 
-Which record lets a reader distinguish the attempt that produced an effect from the one that returned its evidence? The kitchen issued one ticket on the first `ACCEPT`, but the reply was lost. A later `RECONCILE` and a duplicate `ACCEPT` both returned that same ticket. In a follow-up check, exchanging intact responses to two requests for the same order preserved both signatures and the receipt. The signed request references exposed the mismatch. For the duplicate, the public record retains the request ID but omits the full request body. The example leaves open how much request evidence an independent observer needs across ownership boundaries.
+Which record distinguishes the call that produced an effect from the calls that returned its evidence?
+
+The kitchen issued a ticket on the first `ACCEPT`. Its reply never reached the buyer. When the replacement Pod answered the probe, the buyer had proof of payment and still needed the kitchen’s receipt ([draft §7.3, Authority and observation](https://github.com/cncf/toc/blob/73a45ca7cf65642d140c607458addf3e2f910f50/tags/tag-workloads-foundation/initiatives/distributed-agentic-systems/07_Reference_Architecture.md#L67)).
+
+A later `RECONCILE` and a duplicate `ACCEPT` both returned that ticket. After a swap, both reply signatures still verified. Neither signed `request_ref` matched its new request ID. For these two `ACCEPT` calls, Green’s export includes the request IDs and hashes but omits the request bodies.
+
+A separate [runnable example with synthetic records](https://github.com/probityai/agent-evidence-vectors/blob/dfa988fe093330a1105edb8ed443b0d02cb3cfbd/corpora/vectors-claim-evidence/README.md#L22-L32) illustrates [R1 and R3 in draft §6a](https://github.com/cncf/toc/blob/71fa55d194842e444d05b1a64623790b966e437a/tags/tag-workloads-foundation/initiatives/distributed-agentic-systems/06_Governance_Observability_Security_and_Policy.md#L18-L20). Even with the replies crossed, a reader can match the request digest in the owner’s signed commit to the first submission. Without that submission, the receipt still verifies and the link to the original request remains incomplete.
+
+What must each party retain so an independent reviewer can check both links?
 
 ## References
 
