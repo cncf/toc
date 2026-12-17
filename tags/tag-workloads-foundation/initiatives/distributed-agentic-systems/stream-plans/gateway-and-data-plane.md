@@ -4,8 +4,8 @@ Technical chapter: [Chapter 03](../03_Gateway_and_Data_Plane.md)
 Stream owner: Akanksha Trehun (@magic-peach), as recorded in the [initiative README](../README.md#workstreams)
 Team: Akanksha Trehun (@magic-peach), owner, confirmed; contributor seats open (see section 2)
 Status: scoping
-Last updated: 2026-12-15
-Next walkthrough: December 17, 2026 session
+Last updated: 2026-12-17
+Next walkthrough: January 14, 2027 session
 
 ## 1. Purpose and intended outcome
 
@@ -152,6 +152,7 @@ Only people who have agreed are listed, by GitHub handle.
 | [Gateway API](https://gateway-api.sigs.k8s.io/) | HTTPRoute matching and timeouts (Standard); HTTPRoute retries promoted to Standard in v1.7.0 (GEP-1731); session persistence, Cookie or Header (GEP-1619), Experimental and configured on `XBackend` in v1.7.0; ExternalAuth filter Experimental; GRPCRoute; pre-routing listener filters (GEP-5224, Experimental) | Which rows of the table existing resources cover | v1.7.0, October 29, 2026; documented. Implementation conformance varies, and no current API matches on request-body fields |
 | [Gateway API Inference Extension](https://gateway-api-inference-extension.sigs.k8s.io/) | InferencePool (v1), InferencePoolImport (v1alpha1), lightweight endpoint picker, conformance tests | The model-traffic column, and how it fits alongside agent routing | v1.6.2, September 17, 2026. The endpoint picker, InferenceObjective and body-based router moved to llm-d (llm-d-router, llm-d-inference-payload-processor) |
 | [kube-agentic-networking](https://github.com/kubernetes-sigs/kube-agentic-networking) (SIG Network) | `AccessPolicy` (v1alpha1): Allow or ExternalAuth on a Gateway, SPIFFE or ServiceAccount sources, MCP method and tool-name rules, CEL; `XBackend` (v0alpha0) for MCP backends; Envoy-based reference implementation and conformance suite | The upstream Kubernetes API for agent-tool authorization; enforcement-point question | v0.2.0, September 1, 2026; documented. Its MCP base-method list still names 2025-11-25 constructs (`initialize`, the SSE GET stream, DELETE with `mcp-session-id`). Tool matching uses `params.name` only; `params.uri` is not yet implemented |
+| [MCP gateway authentication and authorization with Kuadrant](https://developers.redhat.com/articles/2025/12/12/advanced-authentication-authorization-mcp-gateway) (Red Hat Developers), suggested in review by @caldeirav | The router parses the JSON-RPC body before policy runs and writes trusted headers (`x-mcp-servername`, `x-mcp-toolname`), overwriting any the client sent; `AuthPolicy` matches on them; `tools/list` responses filtered per subject | Enforcement-point comparison: per-tool authorization on existing HTTPRoute and policy machinery for MCP 2025-11-25 fleets, and how it composes with `Mcp-Method` and `Mcp-Name` | December 12, 2025; one implementation (Kuadrant), evidence for the pattern, not an endorsement; not yet reviewed in depth |
 | Implementations to examine, not endorsements: [agentgateway](https://github.com/agentgateway/agentgateway), [Envoy AI Gateway](https://github.com/envoyproxy/ai-gateway), Istio ambient waypoints | MCP and A2A routing, tool aggregation and filtering, per-tool policy, waypoint L7 for east-west traffic | Evidence for patterns 1 to 3 and for what implementations add beyond Gateway API | agentgateway v1.7.0, October 27, 2026; Envoy AI Gateway v1.3.0, November 18, 2026; not yet reviewed in depth. Which MCP revision each supports is to verify |
 | [Chapter 03 outline](../03_Gateway_and_Data_Plane.md) | Framing and open question; 6a response-phase note (#2369) | Hypotheses to test, not conclusions | Framing written against MCP 2025-11-25 (see section 7) |
 | [Kubeflow agentic RAG write-up](https://github.com/cncf/endusers/issues/2114) | MCP tools and A2A routing behind a gateway on Kubernetes | Practitioner evidence for placement | Documented by its authors as deployed; not verified by this stream |
@@ -160,6 +161,7 @@ Only people who have agreed are listed, by GitHub handle.
   - the agent and tool traffic classes;
   - per-protocol, per-version proxy behavior (affinity, retries, streams, drain);
   - the mapping onto Gateway API resources and their channels.
+  - The chapter will include one paragraph that maps the three traffic classes back to the Standards' control-and-communication recommendations. Inference traffic is already assessed there (InferencePool). For tool and agent traffic, the paragraph covers narrowly scoped tool access, applied at discovery as well as on each call, and the contingency if access control is lost (whether the gateway fails closed). This answers the Standards-mapping question raised in [#2370](https://github.com/cncf/toc/pull/2370).
 - **What do Kubernetes and existing projects already provide?**
   - Route matching on host, path, header and gRPC method; timeouts; retries (Standard from v1.7.0).
   - Header or cookie session persistence (Experimental).
@@ -289,6 +291,7 @@ No findings are established yet. The rows below are candidate investigations dra
 | What policy can see depends on protocol version and binding | MCP header mirroring (`Mcp-Method`, `Mcp-Name`, `Mcp-Param-*`); A2A §5.3 method mapping (REST path, gRPC method, JSON-RPC body); no Gateway API match on body fields; documented only | Governance (enforcement) | Enforcement-point comparison; candidate chapter 08 gap: no portable body-field match (Gateway API, kube-agentic-networking) |
 | Long-running operations need a shared store, not gateway affinity | MCP tasks "durably created", `tasks/get` has no task-ID header; A2A Subscribe to Task returns the current Task first; MRTR `requestState` is designed to avoid stateful load balancing; documented and partly inferred | State (lead) | Pattern guidance; confirm with the state owner |
 | An aggregating MCP gateway is a client to each upstream, not a forwarder | MCP authorization: no token passthrough, audience validation, RFC 8707; documented only | Governance (token exchange) | Pattern 2 failure and trust notes |
+| Per-tool authorization works on today's fleets if the gateway parses the body once and writes trusted headers that policy matches on | Parse the JSON-RPC body before policy, then write `x-mcp-servername` and `x-mcp-toolname`, overwriting client-supplied values so a client can't choose a looser policy path; matched by existing HTTPRoute and policy resources; `tools/list` filtered per subject for least-privilege discovery. Composes with `Mcp-Method` and `Mcp-Name` on 2026-07-28 servers. One implementation (Kuadrant, Red Hat Developers); documented only | Governance (enforcement, discovery filtering) | Enforcement-point comparison; compare with kube-agentic-networking `AccessPolicy` and the header-body check of 2026-07-28 |
 | kube-agentic-networking `AccessPolicy` assumes MCP 2025-11-25 base methods and matches only `params.name` | `api/v1alpha1/accesspolicy_types.go`, v0.2.0; documented only | Governance | Raise upstream with evidence; don't record as a gap until maintainers respond |
 | Session persistence is Experimental and moved to `XBackend` in v1.7.0; it's needed only for MCP 2025-11-25 | Gateway API v1.7.0 release notes; GEP-1619; documented only | None | Probably guidance, not a gap; confirm |
 | Push notifications are webhook egress from the agent, at least once and possibly duplicated | A2A §3.5.1, §4.3; documented only | Governance (egress policy), state (idempotent processing) | Pattern 3 note |
@@ -300,12 +303,17 @@ For each substantive pattern, the chapter uses: Problem, Context, Approach, Alte
 1. **Pass-through L7 gateway (agent to tool).** It routes, authenticates and rate-limits on host, path and the MCP headers, and the tool server authorizes.
    - Failure behavior: it doesn't retry `tools/call`, passes SSE through unbuffered, and sets timeouts above the server's keep-alive interval.
    - Limits: no argument policy and no aggregation.
+   - What the gateway cannot see: tool arguments and results (except `Mcp-Param-*` headers), and, for MCP 2025-11-25, which tool is called at all without body parsing.
 2. **MCP-terminating gateway (aggregating).** It presents one MCP server built from several upstreams, filters and renames tools, authorizes per tool and per argument, and gets its own upstream tokens.
    - Failure behavior: it is in the path of every tool call. It must not retry side-effecting calls, and must keep the aggregated list fresh.
    - Trust: it now holds credentials (chapter 06).
+   - What the gateway cannot see: what the tool server does with an allowed call. Parsing the body to route or authorize is not content inspection, and the call still runs in a process with its own filesystem and network access (chapters 04 and 06).
 3. **East-west waypoint for A2A.** A per-namespace or per-service L7 proxy carries identity, tracing and policy on each hop. Routing depends on the binding (REST path, gRPC method, or JSON-RPC body).
    - Failure behavior: a closed stream is recovered with Subscribe to Task.
    - Push notifications leave as egress and need their own policy.
+   - What the gateway cannot see: which tools the remote agent then calls, and anything inside a JSON-RPC body it doesn't parse. NetworkPolicy beneath it sees pods, not tools or skills.
+
+Each pattern's "cannot see" line points readers to the chapters that cover the rest: runtime isolation (chapter 04) and policy and evidence (chapter 06).
 
 ### Reference architecture handoff
 
