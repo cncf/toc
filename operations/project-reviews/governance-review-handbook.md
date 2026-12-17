@@ -4,7 +4,7 @@
 
 The goal of the Governance Review process is to help projects improve their own governance.  As a reviewer, it is your goal to:
 
-1. Perform one or more Governance Reviews in order to help projects complete their requirements for matriculation  
+1. Perform one or more optional Governance Reviews in order to help projects prepare for maturity review
 2. Assist projects in identifying areas where their governance could use improvement and carrying out that improvement  
 
 A successful Governance Review results in projects discovering, and fixing, issues around their governance processes or documentation, and to make a plan to gradually improve their governance continuously over the life of the project.
@@ -47,7 +47,7 @@ The following is the process for initiating, executing and completing a governan
 
 The following kinds of projects may impose a conflict of interest on reviewers, so in general each reviewer should avoid taking on reviews that would cause them.
 
-* The reviewer's employer is the primary sponsor of the project
+* The reviewer's employer is the primary financial supporter of the project
 * The project competes with a project in which the reviewer has a leadership role
 * The reviewer has had personal conflicts with one or more leaders of the project
 * The reviewer has some other close personal relationship with one or more leaders of the project

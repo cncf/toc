@@ -81,9 +81,6 @@ labels:
     - name: mentoring
       color: 1D76DB
       description: TOC Mentoring Subproject
-    - name: project-reviews
-      color: 1D76DB
-      description: TOC Project Review Subproject
 
   pub:
     values:

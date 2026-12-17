@@ -51,3 +51,4 @@ The TOC receives support from the CNCF to offload much of the project management
 * Ensure TOC meetings have a facilitator and agenda
 * Coordinate TOC Keynote and panel at KubeCon + CloudNativeCon (KCCN)
 * Facilitate status updates and traction on project applications to move levels
+* Maintain lifecycle evidence packages and coordinate quarterly portfolio readiness reviews under the [Continual Project Lifecycle Framework](continual-project-lifecycle.md)

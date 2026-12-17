@@ -2,7 +2,7 @@
 
 This template is intended to be leveraged by TOC members in the scheduling of adopter interviews for projects moving levels.
 
-> **Before sending:** Aim to interview contacts who work with the project in an operational or user capacity. If the primary contact is a project maintainer or holds a project governance role, ask them to include a colleague from the same organization who uses the project operationally. If you need more diverse perspectives, ask for additional interviewees. See the [DD guide](../dd-toc-guide.md#conducting-adopter-interviews) for details.
+> **Before sending:** Review the maintained adopter evidence record. Current approved interviews, CNCF case studies, and TAB Reference Architectures may already provide sufficient evidence; in that case, request only a short update or additional perspective rather than a full interview. Aim to interview contacts who work with the project in an operational or user capacity. If the primary contact is a project maintainer or holds a project governance role, ask them to include a colleague from the same organization who uses the project operationally. If you need more diverse perspectives, ask for additional interviewees. See the [DD guide](../dd-toc-guide.md#conducting-adopter-interviews) for details.
 
 Subject: Adopter Interview Request: CNCF $PROJECT
 
@@ -10,7 +10,7 @@ Message Body
 
 $NAME,
 
-$TOCSPONSORS are the TOC sponsors for $PROJECT's  [Graduation / Incubation]. As part of this process, we interview multiple adopters of the project to ascertain the maturity and adoption of the project. These interviews can be anonymous or attributable - whatever you and the $ADOPTERORG are comfortable with.
+$TOCASSIGNEES are the TOC assignees for $PROJECT's [Graduation / Incubation]. As part of this process, we interview multiple adopters of the project to ascertain the maturity and adoption of the project. These interviews can be anonymous or attributable - whatever you and the $ADOPTERORG are comfortable with.
 
 Here is a [link](https://github.com/cncf/toc/blob/main/operations/toc-templates/template-adopter-questions.md) to the questions I'll be asking, in case you need approval to respond. I try to remain on topic with those questions but may deep dive on a few depending on responses. 
 
@@ -29,5 +29,5 @@ I understand some organizations need their marketing, PR, or other such approval
 Thank you in advance for your willingness to support open source through your participation in this interview and sharing your experience.
 
 $SIGNATUREBLOCK
-TOC Sponsor for $PROJECT
+TOC Assignee for $PROJECT
 Learn more about the [TOC](https://github.com/cncf/toc/tree/main#cncf-technical-oversight-committee-toc), the [CNCF](https://www.cncf.io/about/who-we-are/), and [the moving levels process](https://github.com/cncf/toc/blob/main/process/README.md).

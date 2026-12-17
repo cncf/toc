@@ -32,7 +32,7 @@ to a state of good health and standing._
 
 _Short paragraph summarizing the general state of project governance.
 In the event the project governance requires attention, notify the TOC liaison
-or the project's TOC Sponsor(s)._
+or the project's TOC assignee(s)._
 
 
 ### Executing the Assessment

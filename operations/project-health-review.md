@@ -1,6 +1,8 @@
 # Project Health Reviews
 
-The TOC may choose to review a project when a concern is registered by a community or TAG member or as a result of a health indicator, project event, or other occasion. These reviews are typically specific to the occassion that warranted them but involves researching the problem or indicator, understanding if the metric or occasion is accurate in its depiction and warrants attention, action, or other next step.
+The TOC may choose to review a project when a concern is registered by a community or TAG member or as a result of a lifecycle signal, health indicator, project event, or other occasion. These reviews are typically specific to the occasion that warranted them, but they begin by researching the problem or indicator and understanding whether it is accurate and warrants attention, action, or other next step.
+
+Lifecycle signals can trigger this review, but they do not create an automatic outcome. The [Continual Project Lifecycle Framework](continual-project-lifecycle.md) uses recovery-first handling: verify the signal, engage maintainers, offer support or remediation where appropriate, and use existing explicit processes if status change is ever considered.
 
 When a project health concern is raised, the following must occur:
 - A [Project Health issue](https://github.com/cncf/toc/issues/new/choose) is created on the TOC repo

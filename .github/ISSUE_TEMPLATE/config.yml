@@ -6,6 +6,9 @@ contact_links:
   - name: Explore Graduation Backlog
     url: https://github.com/cncf/toc/projects/6?query=is%3Aopen+sort%3Aupdated-desc
     about: View the current backlog of projects proposing to transition to CNCF Graduation
-  - name: Explore Incubation Backlog
-    url: https://github.com/cncf/toc/projects/7?query=is%3Aopen+sort%3Aupdated-desc
-    about: View the current backlog of projects proposing to transition to CNCF Incubation
+  - name: Apply for CNCF Incubation
+    url: https://github.com/cncf/incubation/issues/new?template=template-incubation-application.md
+    about: Submit an Incubation application in cncf/incubation after Sandbox onboarding is complete
+  - name: Explore CNCF Incubation Applications
+    url: https://github.com/cncf/incubation/issues
+    about: View current CNCF Incubation applications

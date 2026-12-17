@@ -121,7 +121,6 @@ one of them gets that label when opened or updated, which in turn clears `needs-
 | `tags/tag-workloads-foundation/` | `tag/workloads-foundation` |
 | `toc_subprojects/contributor-strategy-and-advocacy-subproject/` | `sub/contributor-strategy-and-advocacy` |
 | `toc_subprojects/mentoring-subproject/` | `sub/mentoring` |
-| `toc_subprojects/project-reviews-subproject/` | `sub/project-reviews` |
 
 ## 3) Review and Merge
 

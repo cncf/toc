@@ -9,7 +9,7 @@ labels:
 
 # Project Moving Levels Checklist
 
-This template outlines the administrative steps required when a project moves from one maturity level to another (e.g., Sandbox to Incubating, Incubating to Graduated).
+This template outlines the administrative steps required when a project moves from one maturity level to another (e.g., Sandbox to Incubating, Incubating to Graduated). Evidence maintained under the [Continual Project Lifecycle Framework](https://github.com/cncf/toc/blob/main/operations/continual-project-lifecycle.md) should be updated as part of completion.
 
 - **Project Name:** $PROJECT
 - **New Maturity Level:** $NEW_LEVEL
@@ -21,6 +21,10 @@ This template outlines the administrative steps required when a project moves fr
 
 - [ ] TOC vote passed 
 - [ ] Moving levels PR merged 
+- [ ] Public lifecycle record updated with the new level, date, and latest review artifacts
+- [ ] Adopter evidence and Third Party Security Review status recorded in the public lifecycle record
+- [ ] If a completed Third Party Security Review exists, store the public audit in the project's `cncf/toc` folder and link it from the public lifecycle record and `.project` metadata
+- [ ] If moving to Graduated, establish the Graduation level refresh baseline and record the public refresh indicator (`Graduated: Refreshed YYYY-MM`) when the refresh is complete
 - [ ] Email Formation team to move the project's level in PCC.
 - [ ] Ensure the project is in Google Group mailing lists maintainers@cncf.io
 - [ ] Update the project's level and maintainer list in the aggregated [CNCF maintainer list](https://maintainers.cncf.io/).
