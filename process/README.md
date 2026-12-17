@@ -72,10 +72,11 @@ All exceptions and "declined" or "postponed" outcomes are handled by the TOC. Pr
 
 While the details of the process are described in detail further for Incubating and Graduating proposals, the high level steps that occur when a project moves levels are as follows:
 
-#### Applications to move levels are done by submitting an incubation or graduation [application issue](https://github.com/cncf/toc/issues/new/choose) on the TOC repo
+#### Applications to move levels are submitted through an issue in the relevant repository
 *Who: Project*
 
-* Projects seeking to move to incubation should submit the Incubation Application issue and detail how they meet the incubation level criteria with links to evidence of implementation, existing incubating projects seeking to move to graduation should submit the Graduation Application issue and detail how they meet the graduation level criteria with links to evidence of implementation.
+* Projects seeking to move to incubation should submit the [Incubation Application issue](https://github.com/cncf/incubation/issues/new?template=template-incubation-application.md) in the [cncf/incubation repository](https://github.com/cncf/incubation), detailing how they meet the incubation level criteria with links to evidence of implementation.
+* Projects seeking to move to graduation should submit the [Graduation Application issue](https://github.com/cncf/toc/issues/new?template=template-graduation-application.md) in the TOC repository, detailing how they meet the graduation level criteria with links to evidence of implementation.
 * **Project must complete the [Adopter Interview Form with 5-7 adopters willing to be interviewed](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/)**.
 * **Project must provide a self-assessed Technical Review with their application.**
 * **Project must provide a self-assessed Governance Review with their application.**
@@ -131,7 +132,7 @@ While the details of the process are described in detail further for Incubating 
 
 #### Criteria
 
-Projects can find the criteria for Incubation by reviewing the [Incubation application template](../.github/ISSUE_TEMPLATE/template-incubation-application.md).
+Projects can find the criteria for Incubation by reviewing the [Incubation application template](https://github.com/cncf/incubation/blob/main/.github/ISSUE_TEMPLATE/template-incubation-application.md).
 
 Projects can find the criteria for Graduation by reviewing the [Graduation application template](../.github/ISSUE_TEMPLATE/template-graduation-application.md).
 
@@ -202,7 +203,7 @@ A: Projects are strongly encouraged to meet with their TAG to receive feedback o
 ---
 ### Project resources and guide posts
 
-The TOC, with support from the [Technical Advisory Groups](../README.md#technical-advisory-groups), have a wide variety of resources available to assist projects.  Current and aspiring maintainers of cloud native projects can find a lot of information and templates on [contribute.cncf.io/maintainers](https://contribute.cncf.io/maintainers/). The TOC also maintains [project Guide Posts](../resources/project_guideposts.md) - a collection of guiding points that have assisted cloud native projects as they grow and mature in the ecosystem. These are not requirements for moving levels, those may be found in the respective application issue templates ([Incubation](../.github/ISSUE_TEMPLATE/template-incubation-application.md), [Graduation](../.github/ISSUE_TEMPLATE/template-graduation-application.md)). The [Guide Posts](../resources/project_guideposts.md) are resources for projects to leverage that are beneficial in meeting or exceeding the criteria defined.
+The TOC, with support from the [Technical Advisory Groups](../README.md#technical-advisory-groups), have a wide variety of resources available to assist projects.  Current and aspiring maintainers of cloud native projects can find a lot of information and templates on [contribute.cncf.io/maintainers](https://contribute.cncf.io/maintainers/). The TOC also maintains [project Guide Posts](../resources/project_guideposts.md) - a collection of guiding points that have assisted cloud native projects as they grow and mature in the ecosystem. These are not requirements for moving levels, those may be found in the respective application issue templates ([Incubation](https://github.com/cncf/incubation/blob/main/.github/ISSUE_TEMPLATE/template-incubation-application.md), [Graduation](../.github/ISSUE_TEMPLATE/template-graduation-application.md)). The [Guide Posts](../resources/project_guideposts.md) are resources for projects to leverage that are beneficial in meeting or exceeding the criteria defined.
 
 Additionally, projects interested in preparing to apply to move levels are encouraged to pursue the following activities as the resulting artifacts can and often are leveraged in the TOC's completion of the Due Diligence in lieu of certain sections of the DD.
 
