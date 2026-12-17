@@ -1,11 +1,12 @@
 
 # CNCF Project Lifecycle & Process 
-v1.6, previously "project proposal process v1.5"
+v1.7, previously "project lifecycle process v1.6"
 
 ## Table of Contents
 - [Project Stages](#project-stages)
 - [Project Lifecycle Process](#project-lifecycle-process)
 - [How to Move Levels](#how-to-apply-to-move-levels)
+  - [Quarterly readiness review](#quarterly-readiness-review)
 - [Timelines](#timelines)
 - [Project Resources and Guide Posts](#project-resources-and-guide-posts)
 - [Additional Information](#additional-information)
@@ -42,13 +43,18 @@ Refer to the archive process [here](https://github.com/cncf/toc/blob/main/proces
 
 ## Project Lifecycle Process
 
-Projects may enter the CNCF either by applying as a sandbox project or applying directly for incubation. As a project navigates their maturity journey, their completion of a given level's criteria is evaluated by the TOC in a process called Due Diligence to ensure the project's implementation of the criteria meets the desired outcome, intent, and expectations set forth by the TOC.
+CNCF Sandbox is the required entry point for onboarding into the CNCF. Once Sandbox onboarding is complete, CNCF staff initializes the project's public lifecycle record. A Sandbox project may immediately apply for Incubation when it meets the Incubation requirements; there is no fixed minimum dwell time. As a project navigates its maturity journey, the TOC evaluates the project's completion of a level's criteria in a process called Due Diligence. Due Diligence confirms that the project's implementation of the criteria meets the desired outcome, intent, and expectations set forth by the TOC.
 
-Due Diligence Enhancements:
-To streamline the evaluation process, the TOC has:
-- Reduced duplication of work.
-- Improved transparency for projects and their adopters.
-- Simplified handoffs during evaluations.
+The TOC adopted the [CNCF Continual Project Lifecycle Framework](../operations/continual-project-lifecycle.md) on 2026-12-17. The project folder in `cncf/toc` is the source of truth for lifecycle artifacts; a project's `.project` repository links back to those artifacts. The framework:
+
+- maintains project evidence continuously instead of collecting it only after an application;
+- uses quarterly portfolio reviews to identify projects that are ready, near-ready, or in need of support;
+- provides proactive next-level guidance;
+- gathers adopter evidence continuously;
+- plans Graduation security reviews earlier; and
+- folds Graduation level refresh into the same lifecycle.
+
+Continuous evidence prepares the record. It does not replace public comment, Due Diligence, TOC judgment, or the TOC vote. No project is required to move levels when readiness is identified.
 
 For project resources on the lifecycle process, please refer to the section on 
 [Project Resources and Guide Posts](#project-resources-and-guide-posts).
@@ -60,6 +66,21 @@ All CNCF projects are subject to the [Trademark Usage Policies](https://www.linu
 ---
 
 ## How to apply to move levels
+
+### Quarterly readiness review
+
+The TOC reviews the portfolio quarterly for:
+
+1. Sandbox projects that may be ready for Incubation;
+2. Incubating projects that may be ready for Graduation;
+3. active Graduation candidates that need progress or blocker review; and
+4. Graduated projects for quarterly automated signal review and annual formal Graduation level refresh.
+
+A readiness review may result in maintainer outreach, proactive guidance, a support action, security-review scheduling, or an invitation to begin formal level movement. Readiness review does not move a project. Projects may still apply when they believe they are ready, and may decline an invitation.
+
+When readiness does not result in level movement, the private readiness assessment records why the project is not ready. After project engagement and when public tracking is appropriate, the public lifecycle record records the movement decision, public rationale, and remediation items linked to issues in the project's repository. If no remediation is required, the record states that explicitly.
+
+Project-specific readiness bands and draft assessments are private until the project is proactively approached and public tracking is appropriate. The TOC does not publish project rankings or public health scoreboards.
 
 ### Applying to Sandbox
 
@@ -76,52 +97,61 @@ While the details of the process are described in detail further for Incubating 
 *Who: Project*
 
 * Projects seeking to move to incubation should submit the [Incubation Application issue](https://github.com/cncf/incubation/issues/new?template=template-incubation-application.md) in the [cncf/incubation repository](https://github.com/cncf/incubation), detailing how they meet the incubation level criteria with links to evidence of implementation.
-* Projects seeking to move to graduation should submit the [Graduation Application issue](https://github.com/cncf/toc/issues/new?template=template-graduation-application.md) in the TOC repository, detailing how they meet the graduation level criteria with links to evidence of implementation.
-* **Project must complete the [Adopter Interview Form with 5-7 adopters willing to be interviewed](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/)**.
-* **Project must provide a self-assessed Technical Review with their application.**
-* **Project must provide a self-assessed Governance Review with their application.**
-* As prior applications are closed, the TOC selects the next project from the "ready for assignment" column of the [TOC project board](https://github.com/orgs/cncf/projects/27/views/9)'s **Applications to Move levels** tab. 
+* Existing incubating projects seeking to move to graduation should submit the [Graduation Application issue](https://github.com/cncf/toc/issues/new?template=template-graduation-application.md) in the TOC repository, detailing how they meet the graduation level criteria with links to evidence of implementation.
+* CNCF staff prepares an objective Due Diligence package for each project in the quarterly cohort from the project's public lifecycle record. The application should identify any material change since the most recent package and provide links to current artifacts.
+* **Project must complete the [Adopter Interview Form with 5-7 adopters willing to be interviewed](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/)**. Existing approved adopter interviews, CNCF case studies, and TAB Reference Architectures may be reused when current and relevant; the TOC may still request updates or additional perspectives.
+* Projects may include a self-assessed Technical Review and/or Governance Review with their application. These reviews are optional support artifacts; they can help the TOC evaluate evidence more quickly, but they are not prerequisites for applying or moving levels.
+* The TOC reviews the relevant cohort packages together. TOC assignment follows that review and considers project need, TOC expertise, TAG alignment, conflicts of interest, and capacity.
 
 #### The TOC triages project applications for completeness
 *Who: TOC*
 
-* Project applications that are found to be incomplete will be commented with the outstanding areas to be completed, closed, and moved to Not Ready- Will return in the [TOC project board](https://github.com/orgs/cncf/projects/27/views/9)'s **Applications to Move levels** tab. 
-* When a project has completed all outstanding areas, the project can re-apply, link to the previous application, and reuse any previous content as appropriate.
+* CNCF staff refreshes the project's objective package and includes it in the next relevant cohort review.
+* If the TOC finds the application incomplete after human review, it comments with the outstanding areas, moves the application to Not Ready-Will Return in the [TOC project board](https://github.com/orgs/cncf/projects/27/views/9)'s **Applications to Move levels** tab, and records the reason in the project's lifecycle record.
+* When a project has completed all outstanding areas, it can re-apply, link to the previous application, and reuse previous content as appropriate.
 
-#### A TOC sponsor(s) is assigned and the project is moved to 'TOC DD Eval' on the project board
+#### Public Due Diligence package and comment period
+*Who: CNCF staff*
+
+* CNCF staff posts the generated objective Due Diligence package in a public issue. When an application issue exists, the package is posted there; otherwise, CNCF staff opens a dedicated public lifecycle-review issue in `cncf/toc`.
+* The public issue links the package, public lifecycle record, application when available, public evidence, and comment deadline.
+* The public comment period remains open for two calendar weeks. TAGs, adopters, TOC members, project maintainers, and community members may comment on the package, evidence links, criteria mapping, missing information, or project context.
+* CNCF staff and the TOC adjudicate comments after the period closes and correct the public package where needed. The comments inform the quarterly cohort review.
+* The public DD issue is the public comment record; a separate later public comment period is not required.
+
+#### TOC assignment and the project is moved to 'TOC DD Eval' on the project board
 *Who: TOC*
 
 #### Application Kick off Meeting is scheduled and held
-*Who: TOC Sponsor(s) and Project*
+*Who: TOC assignee(s) and Project*
 
 * The TOC will schedule time with the project to set expectations and lay out the process. The TOC will use the meeting notes document to capture blockers, recommendations, and other findings as they review the issue and the project's repositories, channels, release process, metrics, governance, and other sources of information that support the project's completion of the criteria. The TOC member will refer back to these notes to support their formulation of the Due Diligence PR. The project is asked to identify 5-7 adopters for interviews. 
-* If the TOC sponsor(s) finds that the project is not yet ready to move levels, they will re-engage with the project to discuss next steps, detail specific blockers that prevent the project from moving, and any actions that need to be completed but are non-blocking. The Application issue is updated with this summary once the project is discussed.
+* If the TOC assignee(s) find that the project is not yet ready to move levels, they will re-engage with the project to discuss next steps, detail specific blockers that prevent the project from moving, and any actions that need to be completed but are non-blocking. The Application issue is updated with this summary once the project is discussed.
 
 #### Due Diligence creation or refresh
-*Who: TOC Sponsor(s)*
+*Who: TOC assignee(s)*
 
-* Once all recommendations, blockers, and other findings are resolved, the TOC member will begin crafting the Due Diligence PR that provides their evaluation of the project's completion of the criteria, any compensating mechanisms in place, or other notables that may influence the TOC's decision to move the project to the next level.
+* The TOC member begins with the project's generated objective Due Diligence package and confirms that it is current enough for the requested level.
+* The generated package supplies facts, links, signal values, criteria mappings, and missing or conflicting evidence. The TOC member verifies that evidence and completes the human evaluation fields.
+* Once recommendations, blockers, and other findings are resolved, the TOC member finalizes the Due Diligence PR with their evaluation of the project's completion of the criteria, any compensating mechanisms in place, and other notables that may influence the TOC's decision to move the project to the next level.
 
 #### Adopter Interviews are conducted
-*Who: TOC Sponsor(s) and Adopters*
+*Who: TOC assignee(s) and Adopters*
 
-* Depending on the freshness of prior interviews the TOC may choose to not conduct further interviews or conduct others to ensure coverage by a variety of adopters to explore all facets of the project. The project is updated on the project board.
+* Depending on the freshness and coverage of prior interviews, case studies, and reference architectures, the TOC may choose not to conduct further interviews or may conduct others to ensure coverage by a variety of adopters across all facets of the project. The project is updated on the project board.
 * The TOC will reach out to adopters to inform them of how interviews are conducted and to address any anonymity or other concerns they may have. The TOC will ensure adopters have final approval of any published summaries of the interviews that are included in the due diligence PR. 
-* If multiple TOC members are sponsoring, they will conduct their own individual reviews and then coordinate with each other on overall observations, findings, and next steps.
+* If multiple TOC members are assigned, they will conduct their own individual reviews and then coordinate with each other on overall observations, findings, and next steps.
 
 #### TOC internal comment period
-*Who: TOC Sponsor(s) and TOC*
+*Who: TOC assignee(s) and TOC*
 
-* Assuming all outstanding issues are resolved, the TOC opens an internal comment period, about 1 week, for other TOC members to perform an independent review and verify all areas of the project have been evaluated.
-* The TOC sponsor may choose to share a WIP PR with the TOC for review and comment internally. If no further issues are identified, the TOC sponsor(s) will finalize and submit the PR to open the public comment period. A message is announced on the toc mailing list. 
-
-#### The project is updated on the project board to 'Public Comment' and **the public comment period is open for two weeks**.
-*Who: TOC Sponsor(s)*
+* Assuming the public DD issue comments and all outstanding issues are resolved, the TOC opens an internal comment period, about 1 week, for other TOC members to perform an independent review and verify all areas of the project have been evaluated.
+* The TOC assignee may choose to share a WIP PR with the TOC for review and comment internally. If no further issues are identified, the TOC assignee(s) will finalize the PR for voting.
 
 #### Voting opens
 *Who: Initiate - CNCF Support Staff for the TOC, Voting - TOC and community members*
 
-* Provided no additional items are identified during the public comment period, the TOC opens voting on the PR using gitvote shortly thereafter (usually about 2 days subject to availability). The project is updated on the project board to 'In Voting'.
+* After public DD issue comments are adjudicated and the TOC internal review is complete, the TOC opens voting on the PR using gitvote shortly thereafter (usually about 2 days subject to availability). The project is updated on the project board to 'In Voting'.
 * TOC members and the community may cast votes and show support by using emoji voting on the gitvote initiating comment.
 
 #### Voting is completed
@@ -144,11 +174,11 @@ Projects can find the criteria for Graduation by reviewing the [Graduation appli
 
 The TOC makes no guarantees on if or when a project will join the CNCF or move levels. Projects apply for moving levels when they feel they are ready. However, what is ready for one project is not the same for another nor is each project’s adoption and maturity measurable against one another. For some projects it may be a long journey with the TOC to bring them to maturity for the kind of project they are and for others it may be shorter - it all depends on the individual project, their readiness, and the availability of the individuals responsible for various tasks in moving levels.
 
-When projects apply for moving levels, they do not move levels on a first-in first-out (FIFO) basis. Some projects join the Foundation when they are already far along in their journey and others join very early. They will approach maturity guide posts differently - at different times and in ways similar or different from others. We do our best to support projects moving levels, in some cases engaging with them frequently to ensure they are making progress on our initial findings but leaving the application open.  In other cases, we review the project and finding nothing disparaging, only needing to refresh the content of the previous due diligence, evaluate against the next level of criteria, and move it forward.
+When projects apply for moving levels, they do not move levels in application order. The TOC reviews the relevant quarterly cohort packages together and assigns TOC members based on evidence, project need, TOC expertise, TAG alignment, conflicts of interest, and capacity. Some projects join the Foundation when they are already far along in their journey and others join very early. They will approach maturity guide posts differently. We do our best to support projects moving levels, in some cases engaging with them frequently to ensure they are making progress on our initial findings but leaving the application open. In other cases, we review the project and finding nothing disparaging, only need to refresh the content of the previous due diligence, evaluate against the next level of criteria, and move it forward.
 
 For sandbox proposals, applications are reviewed in the order the TOC chooses, most commonly returning applications first and then from oldest application to newest every two months. The TOC may not have time to get through every application each meeting as different project applications carry varying considerations and discussion topics to ensure enough information is discovered and explored to make an informed decision. The up to date list can be found [here](https://sandbox.cncf.io/) and will be carried over from meeting to meeting if not every project is reviewed.
 
-For moving levels to incubation or graduation, projects should plan on _at least 3 months_ once a TOC member steps forward to sponsor the project's application (assigns themselves to the issue). 
+For moving levels to incubation or graduation, projects should plan on _at least 3 months_ once a TOC member is assigned to the project's application. There is no fixed minimum dwell time for Sandbox-to-Incubation when the project meets the Incubation criteria; the time estimate reflects review, public comment, and voting work rather than a required waiting period.
 
 #### KubeCon+CloudNativeCon Freeze
 
@@ -158,12 +188,12 @@ For KubeCon + CloudNativeCon's (KCCN) Europe and North America — the following
 
 __Within 4 weeks of the event__
 
-* TOC members will not take on new sponsorship of applications for moving levels
-* Many activities occur before, during, and after KCCN. Postponing new sponsorship until after KCCN reduces the likelihood that kicking off the process is overcome by such activities.
-* Public Comment will not open
- * We want to ensure community members, adopters, and other stakeholders have time to participate in the public comment of projects, the 2 weeks leading up to the event are typically very busy for many individuals involved in the moving levels process.
+* TOC members will not take on new moving-levels assignments
+* Many activities occur before, during, and after KCCN. Postponing new assignments until after KCCN reduces the likelihood that kicking off the process is overcome by such activities.
+* Public DD issues will not open for comment
+ * We want to ensure community members, adopters, and other stakeholders have time to participate in public DD issue comments, because the two weeks leading up to the event are typically very busy for those involved in the moving levels process.
 * Voting for projects will not open
- * Voting is an opportunity for community members to show support for projects, it is also the time when the TOC determines if the due diligence and state of the project support its promotion to the next level. As such it is essential for TOC members to have time to not only cast votes, but to consider any comments raised during the public comment period. The TOC is just as busy as any other attendee or speaker for KCCN, it is easy to miss the timeframes for voting and we want to ensure projects receive the attention in a vote they deserve.
+ * Voting is an opportunity for community members to show support for projects, it is also the time when the TOC determines if the due diligence and state of the project support its promotion to the next level. As such it is essential for TOC members to have time to not only cast votes, but to consider any comments raised during the public DD issue comment period. The TOC is just as busy as any other attendee or speaker for KCCN, it is easy to miss the timeframes for voting and we want to ensure projects receive the attention in a vote they deserve.
 * Open voting is paused
  * While community members may continue to show support for projects, the TOC will officially pause our voting.
 * No project announcements
@@ -171,7 +201,7 @@ __Within 4 weeks of the event__
 
 __2nd week following the event__
 
-* Voting for projects who completed public comment may open and commence.
+* Voting for projects whose public DD issue comment period is complete may open and commence.
 * The week immediately following KCCN is commonly reserved as a recovery and digest period for attendees, event staff, community members, and TOC.
 
 The above freeze only applies to KCCN NA and EU. Other events will be subject to the TOC members' availability who are expected to regularly check in with the projects. TOC members may choose to continue working with projects on due diligence within the weeks before and after KCCN subject to their and others' availability. Projects should take all of this into account when planning completion of their due diligence. We ask projects to be understanding and considerate of our availability constraints around KCCN and remind everyone that the TOC is not a full-time body, we have primary work commitments in addition to our involvement on the TOC and any projects, TAGs, or community groups we are involved in.
@@ -186,10 +216,10 @@ Q: Why doesn't the TOC get through the sandbox list every meeting?
 A: There are currently many projects that want to be a part of the CNCF and it is the TOC's job to carefully consider if they are the right fit for the foundation. This deliberation takes time and there are only so many applications that the TOC can get through each meeting. If anything, a delay from one meeting to the next is a benefit for the project because it allows more time to build community support.
 
 Q: Exactly how long will it take my project to move levels once my application is in?
-A: Just like in open source, it will get done when the work is done. This can range from 5 months to 15 months please coordinate with your TOC sponsor to keep everything on track.
+A: Just like in open source, it will get done when the work is done. This can range from 5 months to 15 months please coordinate with your TOC assignee to keep everything on track.
 
 Q: Can my project still apply to move levels within 4 weeks of KubeCon?
-A: Yes, though getting a TOC sponsor, conducting any due diligence, and any other steps of the process will be delayed until after KubeCon.
+A: Yes, though assignment of a TOC member, conducting any due diligence, and any other steps of the process will be delayed until after KubeCon.
 
 Q: Why can't public comment periods or votes launch within 4 weeks of a KubeCon?
 A: Undergoing due diligence is a non-insignificant amount of work. Conducting adopter interviews takes time and scheduling becomes increasingly difficult the closer to each KCCN we get. Being able to successfully complete due diligence to launch the public part of the process becomes very difficult as many community members have additional responsibilities related to the conference. By removing KCCN as a goal post for brand new requests to move levels, we hope to not burn out adopters, TOC, maintainers, and other community members.
@@ -198,12 +228,14 @@ Q: I meet the criteria, why am I not graduating?
 A: There could be a number of reasons why a project is not yet ready to graduate but appears to meet the criteria. The TOC has increased the clarity and desired outcomes the criteria should achieve for projects but require evaluation on a case-by-case basis for each project to understand the implications of their implementation. The TOC has final discretion but endeavours to be transparent and enable projects to successfully and sustainably achieve Graduation status while balancing the needs and expectations of adopters and CNCF members.
 
 Q: How can I ensure my project is on the right path to the next level?
-A: Projects are strongly encouraged to meet with their TAG to receive feedback on changes, improvements, and recommendations to assist the project to the next maturity level. Some of these may be domain specific recommendations to ensure a more robust project, or they may be more high level items and encompass engineering principles that need to be codified within the project. TOC members sponsoring a project will reach out to the project's TAG to understand more about the project and ensure they incorporate the TAG's recommendations, notes, and observations within the Due Diligence PR.
+A: Projects are strongly encouraged to meet with their TAG to receive feedback on changes, improvements, and recommendations to assist the project to the next maturity level. Some of these may be domain specific recommendations to ensure a more robust project, or they may be more high level items and encompass engineering principles that need to be codified within the project. TOC assignees for a project will reach out to the project's TAG to understand more about the project and ensure they incorporate the TAG's recommendations, notes, and observations within the Due Diligence PR.
 
 ---
 ### Project resources and guide posts
 
 The TOC, with support from the [Technical Advisory Groups](../README.md#technical-advisory-groups), have a wide variety of resources available to assist projects.  Current and aspiring maintainers of cloud native projects can find a lot of information and templates on [contribute.cncf.io/maintainers](https://contribute.cncf.io/maintainers/). The TOC also maintains [project Guide Posts](../resources/project_guideposts.md) - a collection of guiding points that have assisted cloud native projects as they grow and mature in the ecosystem. These are not requirements for moving levels, those may be found in the respective application issue templates ([Incubation](https://github.com/cncf/incubation/blob/main/.github/ISSUE_TEMPLATE/template-incubation-application.md), [Graduation](../.github/ISSUE_TEMPLATE/template-graduation-application.md)). The [Guide Posts](../resources/project_guideposts.md) are resources for projects to leverage that are beneficial in meeting or exceeding the criteria defined.
+
+Continual lifecycle readiness guidance is recorded in the project's [lifecycle record](../operations/toc-templates/template-lifecycle-record.md) and shared only after proactive project engagement. It is advisory and does not replace an application, Due Diligence, public comment, or a TOC vote.
 
 Additionally, projects interested in preparing to apply to move levels are encouraged to pursue the following activities as the resulting artifacts can and often are leveraged in the TOC's completion of the Due Diligence in lieu of certain sections of the DD.
 

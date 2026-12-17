@@ -4,29 +4,37 @@ This document provides the TOC with guidance on how to execute Due Diligence of 
 
 ## Quick Links
 
+Framework: **[Continual Project Lifecycle](continual-project-lifecycle.md)**
+
 Getting Started: **[Triage applications](#initial-triageevaluation-prior-to-assignment)** | **[TOC Assignment](#toc-members-step-forward-to-be-assigned)** | **[Kick-off](#kicking-off-the-due-diligence)**
 
-The Due Diligence (DD):  **[Due Diligence](#completing-due-diligence)** | **[Finalizing DD](#finalizing-the-due-diligence)** | **[Adopter Interviews](#conducting-adopter-interviews)**
+The Due Diligence (DD):  **[Public DD issue](#public-due-diligence-issue-and-comment-period)** | **[Due Diligence](#completing-due-diligence)** | **[Finalizing DD](#finalizing-the-due-diligence)** | **[Adopter Interviews](#conducting-adopter-interviews)**
 
-Wrapping it up: **[TOC internal review](#toc-internal-review)** | **[Public Comment](#public-comment-period)** | **[Voting](#voting)**
+Wrapping it up: **[TOC internal review](#toc-internal-review)** | **[Voting](#voting)**
 
 ## What is Due Diligence?
 
-Due diligence is the process by which the TOC performs an independent review of CNCF projects to assess their posture, maturity, and adoption across a variety of technical, governance, and community focuses. The intent of the Due Diligence is to provide project and adopters with an independent senior technical evaluation of a project's readiness for production. Similar to how organizations have established software development processes and check points prior to software delivery or deployment that ensure the software meets the organization's goals and objectives, the Due Diligence is a point in time artifact of the project's achievement for meeting the goals and objectives expected for their maturity level. By performing the Due Diligence on CNCF projects, the TOC supports our adopters in gaining confidence that the project has been reviewed against documented criteria for their maturity level, can understand any deviations from those criteria, and may not need to repeat this type of evaluation, rather they may incorporate or leverage the contents of the Due Diligence to guide and information their decision making. It also conveys to adopters the potential level of effort in adopting and integrating the project into their architecture and infrastructure.  For projects, the Due Diligence provides an evaluation of the project against the expectations of adopters across multiple focuses. It can and often will include additional recommendations to the project that may support them in reaching the next level of maturity, improving their documentation or architecture, and in some cases highlight opportunities to distinguish themselves and their features or functionality from other projects within the same area.
+Due Diligence has three distinct phases:
 
-Due Diligence is typically conducted when a project has applied to move levels, after the project completes and asserts their adherence to the criteria for the level they are seeking to move to. For example, an incubating project must complete the graduation criteria before applying to graduate. Part of the TOC's responsibility is to not only independently verify those assertions, but to understand those assertions in the context of the individual project, its domain, its interoperability, and subsequent alignment with the Foundation, ecosystem, adopters, and overall industry.
+1. **Objective package preparation.** CNCF staff uses lifecycle automation to prepare a Due Diligence package from the public lifecycle record, public project artifacts, LFX Insights, and CNCF-maintained metadata. The package records facts, links, dates, signal values, criteria mappings, changes since the prior package, and missing or conflicting evidence. Automation does not assign readiness, pass/fail status, rankings, recommendations, blockers, or maturity judgments.
+2. **Public comment.** CNCF staff posts the generated package in a public issue for the project and opens a two-week public comment period. The issue is the public comment record and is linked from the application and lifecycle record.
+3. **Human review.** After public comment closes, the TOC reviews the prepared packages as a quarterly cohort. TOC members verify evidence, interpret criteria, compare context across projects, engage projects and TAGs, and record recommendations, blockers, and judgment. Subjectivity enters during review of the artifacts, not during package generation.
+
+Under the [Continual Project Lifecycle Framework](continual-project-lifecycle.md), Due Diligence starts from the public lifecycle record. The record reduces repeated evidence collection, but it does not lower the criteria or replace independent verification. The TOC assignee confirms the generated package, resolves gaps, and highlights interpretation-heavy criteria for TOC judgment.
+
+Due Diligence packages are prepared for each quarterly review cohort, not only after a project applies or accepts an invitation. A project may still apply or accept an invitation when it believes it is ready; the application is then associated with the most recent package for its cohort. If a material change occurs between quarterly cycles, CNCF staff refreshes the package before assignee review.
 
 The criteria for moving levels sets the expectations for what projects are to complete prior to applying for the next level. Criteria are outcome oriented and have been developed to provide projects with maximum flexibility in implementation while demonstrating the characteristics and hallmarks of maturing projects. TOC members may exercise their discretion in evaluating conformance to the criteria, however deviations, waivers, and exceptions should be clearly articulated and reasoned such that the desired outcome is still met through compensating mechanisms or demonstrated to not be relevant.
 
 The process of conducting Due Diligence is not to create unnecessary work for projects, rather to ensure projects are set up to succeed in a way that works for them against the values, principles, and definitions of cloud native and the expectations adopters carry for scalable, secure, production-ready software.
 
-It is important to remember that the CNCF is for the benefit of its members. This means the CNCF, through the TOC, defines the technical and community expectations for projects to receive benefits of the foundation. The criteria, Due Diligence process, security audits, templates, code of conduct, and community management practices are several expectations for projects to receive benefits. Adherence to these, and confirmation of adherence for each project's maturity level is essential to continuously receive those benefits. 
+It is important to remember that the CNCF is for the benefit of its members. This means the CNCF, through the TOC, defines the technical and community expectations for projects to receive benefits of the foundation. The criteria, Due Diligence process, security audits, templates, code of conduct, and community management practices are several expectations for projects to receive benefits. Adherence to these, and confirmation of adherence for each project's maturity level is essential to continuously receive those benefits.
 
 As a matter of balance, it is important to note that while these benefits provide value to projects, the TOC is responsible for continuously assessing the criteria, Due Diligence process, and overall levels framework to ensure we are adapting to shifts and changes in the landscape and market, as well as responding to the needs and limitations experienced by projects. _The community and projects are our partners in effecting that change, so feedback is crucial._
 
 ## How to conduct Due Diligence
 
-We will not focus on the events that have transpired prior to a project's application to move levels, choosing instead to focus on the point when the TOC is engaged.
+The public lifecycle record is initialized when Sandbox onboarding completes. This section focuses on the point when the TOC is engaged for formal level movement.
 
 Currently, there exist three levels in the CNCF:
 * _Sandbox_ - experimental and early stage projects worth exploring their viability and adoption probability within the ecosystem
@@ -35,10 +43,47 @@ Currently, there exist three levels in the CNCF:
 * _Incubating_ - projects that have proven concepts, are receiving market and adopter attention, and increasing their robustness, security, scalability, and maturity
   * _Incubation_ projects receive Due Diligence when they apply for _Graduation_.
 * _Graduated_ - projects that are stable, resilient, secure, and highly mature, they are capable of meeting the expectations of production-ready software
-  * _Graduated_ projects do not receive additional Due Diligence once they reach this level.
-  * By the time projects have _graduated_, they will have undergone two rounds of Due Diligence, once during the application to _incubation_, and a second time when they apply to _graduate_ - often a refresh depending on age since the last Due Diligence.
+  * _Graduated_ projects do not receive additional level-movement Due Diligence; they remain in the Graduation level refresh cadence.
+  * Projects that move from Sandbox through Graduation will have undergone two rounds of Due Diligence, once during the application to _incubation_, and a second time when they apply to _graduate_ - often a refresh depending on age since the last Due Diligence.
 
-Projects not already in the Foundation may apply directly to Incubation if they feel they are ready. At this point of application, they undergo Due Diligence that also considers their fit in the CNCF, much the same as the considerations for inclusion of sandbox projects.
+CNCF Sandbox is the required entry point for CNCF onboarding. Once Sandbox onboarding is complete, a project may immediately apply for Incubation when it meets the Incubation requirements. There is no direct-to-Incubation onboarding path.
+
+### Quarterly Due Diligence package preparation
+
+Before each quarterly readiness review, CNCF staff generates an objective Due Diligence package for every project in the relevant cohort:
+
+1. Sandbox projects being reviewed for Incubation.
+2. Incubating projects being reviewed for Graduation.
+3. Active Graduation candidates.
+4. Graduated projects due for a Graduation level refresh.
+
+Each generated package is stored at `projects/<project-folder>/lifecycle/due-diligence/YYYY-QN.md`, linked from the project's public lifecycle record. The project's `.project` repository links back to the package. The package records:
+
+- the cohort and generation date;
+- criteria-to-evidence mapping;
+- public artifact links;
+- signal values and their dates;
+- changes since the previous package;
+- missing, unknown, or conflicting evidence;
+- items that require human interpretation.
+
+Automation does not decide readiness, rank projects, infer a pass, or generate subjective recommendations.
+
+### Public Due Diligence issue and comment period
+
+For each generated package, CNCF staff posts the package in a public issue and opens a two-week public comment period before the quarterly cohort review. If the project has an application issue, the package is posted there. Otherwise, CNCF staff opens a dedicated public lifecycle-review issue in `cncf/toc`.
+
+The public issue links to:
+
+- the generated package;
+- the public lifecycle record;
+- the application, when one exists;
+- the public evidence mapped in the package;
+- the comment deadline.
+
+TAGs, adopters, TOC members, project maintainers, and community members may comment on the package, evidence links, criteria mapping, missing information, or project context. CNCF staff and the TOC adjudicate comments after the period closes and correct the public package where needed.
+
+The TOC reviews the cohort packages after the public comment period. The public issue is the public comment record; a separate later public comment period is not required.
 
 It is critical that TOC members strive to complete Due Diligence in a reasonable amount of time. The process involves multi-parties that requires coordination and clear communication of expectations. Delays in completing Due Diligence can create friction with projects and may encounter TOC member term endings, requiring project to start fresh with a new member. It is expected the process will take time, adopter interviews may be difficult to schedule in a timely fashion, so being upfront on these expectations is important. **Each TOC member is expected to manage their project's application timeline to the best of their ability and reduce any delays where possible.**
 
@@ -52,21 +97,25 @@ TOC members may not take on anymore than two (2) projects for Due Diligence at a
 
 We expect all TOC members to be mindful of their obligations and timelines, whether they be work, cloud native, or personal and manage their workload accordingly.
 
-### Project has applied to move levels
+### Project has applied or accepted an invitation to move levels
 
-**Projects apply to move levels by submitting an issue in the relevant repository that details their conformance to the criteria.** Incubation applications are submitted in the [cncf/incubation repository](https://github.com/cncf/incubation); graduation applications are submitted in the TOC repository. These issues go into the [TOC backlog](https://github.com/orgs/cncf/projects/27/views/9) and are worked on a first-in, first-out/started basis to the extent that is reasonably practical - each TOC member has subject matter expertise in one domain or another and each TOC member serves as a liaison to a Technical Advisory Group that may or may not align with that domain. The TOC strives to align their skills and background with the project applying they are assigned to ensure they have the context to understand the project within that domain.
+**Projects apply to move levels by submitting an issue in the relevant repository that details their conformance to the criteria.** Incubation applications are submitted in the [cncf/incubation repository](https://github.com/cncf/incubation); Graduation applications are submitted in the TOC repository.
 
-The issue will contain a limited set of information about the project at the time of its application, commonly asserting its conformance to the stated criteria with links to where or descriptions as to how they are implemented.
+The TOC reviews the relevant quarterly cohort packages together. TOC assignment is based on the cohort review, project needs, TOC expertise, TAG alignment, conflicts of interest, and TOC capacity.
+
+The issue contains the project's current assertions and links to evidence. The generated cohort package provides the starting point for verifying those assertions. If a quarterly readiness review or proactive guidance preceded the application, the assignee should link the public readiness action, if any, and note the current state of any previously identified gaps.
 
 ### Initial triage/evaluation prior to assignment
 
-All TOC members are expected to assist in the triaging of project applications to move levels to ensure that when a TOC member is ready to be assigned, the project is ready to be evaluated with no immediate blockers that would inhibit or delay the TOC's engagement.
+All TOC members are expected to assist in reviewing the quarterly cohort packages and triaging project applications to move levels.
 
-This light-weight triage/evaluation must cover the list below (it is not exhaustive and is a minimum triage set from the [Incubation application template](https://github.com/cncf/incubation/blob/main/.github/ISSUE_TEMPLATE/template-incubation-application.md)):
+Triage begins with the generated objective package. The reviewer confirms that the package is current enough for the requested level, that public evidence links resolve, and that missing, unknown, or conflicting evidence is explicitly marked. Triage validates package completeness; it does not assign readiness or make the TOC's subjective maturity judgment.
+
+The generated package must cover the list below (it is not exhaustive and is a minimum objective evidence set derived from the [Incubation application template](https://github.com/cncf/incubation/blob/main/.github/ISSUE_TEMPLATE/template-incubation-application.md)):
 * Adoption Assertion includes the Adopters file link, and the project has an entry in the [Adopter Submission Form](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/edit) responses to provide 5-7 adopters to reach out to. [Check here](https://github.com/cncf/toc/blob/main/FAQ.md#what-is-the-definition-of-an-adopter) for the definition of an Adopter.
-* Application Process Principles provides 
-  * link to a completed [General Technical Review (GTR)](project-reviews/general-technical-questions.md). The GTR snapshot should be submitted as a PR into `projects/<project-name>/tech-review/` in this repo, named `YYYY-MM-DD.md` to reflect the date of the snapshot. Projects may maintain a working copy in their own repository, but the TOC repo entry is the required artifact for the DD.
-  * link to a completed [Governance Review](project-reviews/governance-review-template.md)
+* Application Process Principles provides
+  * if available, link to a completed [General Technical Review (GTR)](project-reviews/general-technical-questions.md). A GTR is optional; its absence is not an application blocker. When a snapshot is submitted, it should be added under `projects/<project-name>/tech-review/YYYY-MM-DD.md`.
+  * if available, link to a completed [Governance Review](project-reviews/governance-review-template.md). A Governance Review is optional; its absence is not an application blocker.
   * (optional) link to a technical presentation to a CNCF TAG, or links to notes or issues about such a presentation
   * assertion of vendor neutrality
   * assertion of review and acknowledgement of expectations of CNCF projects and requirements for moving forward through the CNCF maturity levels
@@ -98,36 +147,36 @@ This light-weight triage/evaluation must cover the list below (it is not exhaust
   * link to (scorecard: scan for branch protection, token permissions, SAST, and CI best practices in results) or link to other evidence of repo hardening
   * link to security report resolution process and roles
   * link to completed self-assessment in `cncf/toc` under `projects/<project>/security-assessment/self-assessment.md`
-  * link to best practices badge, confirm it is "passing" and 100% complete 
+  * link to best practices badge, confirm it is "passing" and 100% complete
 * Ecosystem
   * link to adopters file
   * link to integrations/ compatibility information of other projects and products
 
-Projects should complete Technical and Governance reviews themselves and store them in a .project folder or GitHub repository in their own organization. CNCF associates will review and upload vetted snapshots of the project's copies to [github.com/cncf/toc/projects](../projects), but projects should not be blocked by this process, as it depends on availability of community members in CNCF TAGs which cannot be guaranteed.
+Projects may complete Technical and Governance reviews themselves. These reviews are optional support artifacts. Public snapshots, when submitted, are stored in the project's [cncf/toc project folder](../projects); the project's `.project` repository may link back to those snapshots. Projects must not be blocked by this process, as it depends on availability of community members in CNCF TAGs which cannot be guaranteed.
 
-If some of the criteria are not yet met, or missing, the TOC member triaging will add a comment detailing all items that are unmet or missing and close the application; affixing the "not-ready" label and move the card to the "Not-Ready-Will Return" column of the [TOC project board](https://github.com/orgs/cncf/projects/27/views/9)'s Applications to Move levels tab. Projects are expected to re-apply upon completion of outstanding items. When the project is ready to reapply, they should link to the previous application so the TOC may leverage and reuse as much prior work as reasonable.
+If the generated package shows missing or conflicting evidence, the TOC reviews that finding with the cohort and, where useful, the project. If human review confirms that the application is incomplete, the TOC member triaging adds a comment detailing the outstanding items, affixes the "not-ready" label, and moves the card to the "Not-Ready-Will Return" column of the [TOC project board](https://github.com/orgs/cncf/projects/27/views/9)'s Applications to Move levels tab. Projects are expected to re-apply after completing the outstanding items and should link the previous application so the TOC can reuse prior work.
 
-Once the TOC has triaged the application and found all criteria to have content, the TOC member performing triage comment the application is complete and ready for assignment. The TOC member will affix the "ready" label and move the project from the "new" column on the application's board. The project's application will be updated by the TOC member with a comment that details where work still needs to be completed, next steps associated with completion of those, and an estimated timeframe that the project is likely to complete those items by. 
+Once the TOC has triaged the application and found all criteria to have content, the TOC member performing triage comments that the application is complete and ready for assignment. The TOC member affixes the "ready" label and moves the project from the "new" column on the application's board. The project's application will be updated by the TOC member with a comment that details where work still needs to be completed, next steps associated with completion of those, and an estimated timeframe that the project is likely to complete those items by.
 
-TOC members are expected to triage projects in the "new" column on the board for projects that are returning from a previous not-ready application, verify completion, and move them to the top of the ready for assignment column. 
+When a project returns from a previous not-ready application, CNCF staff refreshes its objective package and includes it in the next relevant cohort review. The TOC reviews the refreshed package with the cohort rather than automatically prioritizing it ahead of other cohort projects.
 
-TOC members are to prioritize selecting projects from the ready for assignment column over the new column to expedite the queue and make the best use of TOC time.
+TOC assignment follows the cohort review and considers evidence, project need, TOC expertise, TAG alignment, conflicts of interest, and capacity.
 
 ### TOC member(s) step forward to be assigned
 
-Commonly referred to as the Project's Application Sponsor, TOC members assign themselves to projects to sponsor the application for moving levels. Sponsoring an application ensures a focused point of contact exists for both the project and the TOC in completing the Due Diligence, public comment, and execution of voting. 
+TOC members are assigned to applications for moving levels. Assignment ensures a focused point of contact exists for both the project and the TOC in completing Due Diligence follow-up, cohort review actions, and voting.
 
-The TOC member that assigns themselves a project to sponsor the application for moving levels may request a secondary TOC member to support the Due Diligence according to eligibility. They may also request that a member of the project-reviews subproject verify and commit the project's Technical and Governance reviews to the TOC repo.
+The assigned TOC member may request a secondary TOC member to support the Due Diligence according to eligibility. They may also request a delegated reviewer to verify and commit the project's public Technical and Governance review snapshots to the `cncf/toc` project folder.
 
-TOC members ready to perform Due Diligence a project's application will socialize this internally with the TOC to provide opportunity for other members to participate. Once a TOC member or members is determined, those TOC members must assign themselves to the Issue and move the issue's card on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9) to "Assigned".
+After the cohort review, the assigned TOC member records the assignment on the issue and moves the card on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9) to "Assigned". Other TOC members may ask to participate in the review, but assignment remains based on the cohort review and TOC capacity.
 
-TOC members may occasionally be contacted by projects asking the TOC member to sponsor their application to move levels. When this occurs, politely remind projects of the TOC's first-in, first-started process and let them know it is subject to TOC availability. Follow up internally to the TOC that you were contacted and by which project so we may all be aware of which projects are reaching out as it may identify a backlog, timing, or communication issue.
+TOC members may occasionally be contacted by projects asking to be assigned to their application. When this occurs, politely remind projects that TOC assignment follows the quarterly cohort review and is subject to TOC availability. Follow up internally with the TOC about the contact so members are aware of outreach that may indicate a backlog, timing, or communication issue.
 
 #### Conflicts of interest
 
-The Due Diligence process provides several mechanisms that serve as check points for bias or uncomprehensive evaluation. The public comment period is the most open and transparent point at which the community and others may independently review the diligence performed by the TOC.  Additionally, TOC members conduct an internal review of the Due Diligence to verify all aspects of the project have been thoroughly reviewed.
+The Due Diligence process provides several mechanisms that serve as check points for bias or uncomprehensive evaluation. The public DD issue comment period is the most open and transparent point at which the community and others may review the generated package. Additionally, TOC members conduct an internal review of the Due Diligence to verify all aspects of the project have been thoroughly reviewed.
 
-A TOC member will require a co-sponsor for a project if any of the following conflicts apply:
+A TOC assignee will require a secondary, unconflicted TOC assignee for a project if any of the following conflicts apply:
 * Hard Conflicts
   * a project maintainer,
   * direct report to a current maintainer,
@@ -137,15 +186,15 @@ A TOC member will require a co-sponsor for a project if any of the following con
   * belongs to the same organization of the project,
   * or uses it in their work
 
- This does not mean they can't have any involvement with a project at all as contributing to pull requests or adopting the project are signals of a healthy interest and knowledge of the project. To ensure appropriate evaluation without bias, a second, unconflicted TOC member must be assigned to co-sponsor the project with them.
+ This does not mean they can't have any involvement with a project at all as contributing to pull requests or adopting the project are signals of a healthy interest and knowledge of the project. To ensure appropriate evaluation without bias, a second, unconflicted TOC member must be assigned to the project with them.
 
-If a conflict of interest is present, the TOC member will state they have a conflict and seek a second _primary_ sponsor on the project's application issue prior to proceeding. 
+If a conflict of interest is present, the TOC member will state they have a conflict and request assignment of a second, unconflicted TOC member before proceeding.
 
 ### Kicking off the Due Diligence
 
-Once the project is assigned to the TOC member(s), the TOC member(s) engages the project's maintainers or leadership group to kick off the Due Diligence. This can be done by commenting on the Issue, starting a slack channel (public or private), slack group direct message, email exchange, or thread in the project's primary communication channel. We strive to keep these discussions transparent and visible but should consider any potential sensitive issues that come about as a result of the review (resolution of vulnerabilities for instance). 
+Once the project is assigned to the TOC member(s), the TOC member(s) engages the project's maintainers or leadership group to kick off the Due Diligence. This can be done by commenting on the Issue, starting a slack channel (public or private), slack group direct message, email exchange, or thread in the project's primary communication channel. We strive to keep these discussions transparent and visible but should consider any potential sensitive issues that come about as a result of the review (resolution of vulnerabilities for instance).
 
-Any form of communication must include _two members_ of CNCF staff to ensure consistency and continuity throughout the process. 
+Any form of communication must include _two members_ of CNCF staff to ensure consistency and continuity throughout the process.
 
 TOC members, with support from CNCF staff, should schedule a meeting with the project to the extent possible given availability and timezones. Asynchronous kick-offs can occur, but may result in additional back and forth or delays. Each Kick-off meeting should have a central kick-off document that allows the TOC and the project to capture expectations, decisions, timelines, and other pertinent references needed for successful completion of the Due Diligence. A [kick-off meeting template](toc-templates/template-kickoff-notes.md) is located in the [toc-templates](toc-templates/) folder.
 
@@ -155,9 +204,9 @@ Once the Kick-off is scheduled, the TOC member(s) should move the project's card
 
 NOTE: the Due Diligence can be completed in conjunction with adopter interviews, some TOC members find completion of the DD as informative to conducting interviews, but not in all cases.
 
-The TOC will use the appropriate Due Diligence for the project's applied level as the basis for a PR ([Incubation template](toc-templates/template-dd-pr-incubation.md), [Graduation template](toc-templates/template-dd-pr-graduation.md)) and will evaluate the project's assertions in the application issue against the discoverable and publicly available sites, repos, files, and other artifacts of the project. The TOC's evaluation against each criteria goes in the corresponding area of the PR template.
+The TOC does not begin with a blank Due Diligence PR. The assignee begins with the generated objective package and uses the appropriate Due Diligence template for the requested level ([Incubation template](toc-templates/template-dd-pr-incubation.md), [Graduation template](toc-templates/template-dd-pr-graduation.md)). Automation supplies the objective facts and evidence links; the assignee verifies those facts, resolves gaps, and completes the human evaluation fields.
 
-Previously, the project was responsible for completing the Due Diligence such that it allowed the TOC member(s) to review and comment. Due to the extensive back and forth in this prior process and with recent changes to the criteria, the TOC has altered the process to leverage a Due Diligence PR as the TOC's assessment of the projects completion of the criteria. Therefore TOC members are expected to complete the Due Diligence PR with support from the project and TAG(s).
+Previously, the project was responsible for completing the Due Diligence such that it allowed the TOC member(s) to review and comment. Due to the extensive back and forth in this prior process and with recent changes to the criteria, the TOC has altered the process to leverage a Due Diligence PR as the TOC's assessment of the project's completion of the criteria. Therefore TOC members are expected to review the generated package and complete the Due Diligence PR with support from the project and TAG(s).
 
 As the TOC member(s) reviews the criteria, any deviations or implementation notes from the review should be recorded within the Due Diligence PR as part of their evaluation for that specific criteria. The TOC member will provide an overall evaluation statement that summarizes the content of the Due Diligence once the Adopter Interview Summaries are recorded. For more information on adopter interviews, refer to [Conducting Adopter Interviews](#conducting-adopter-interviews).
 
@@ -169,7 +218,7 @@ It is expected that the TOC's evaluation of a project's completion of the criter
 
 #### Sub-projects
 
-When reviewing a project, you may find multiple sub-projects within their organization or repositories. It is important that the Due Diligence document reflects the scope of evaluation for a given project and what that includes. Sub-projects are often broken out into two categories: packaged with the project, and independent but related to the project (SDK reference implementations for instance). 
+When reviewing a project, you may find multiple sub-projects within their organization or repositories. It is important that the Due Diligence document reflects the scope of evaluation for a given project and what that includes. Sub-projects are often broken out into two categories: packaged with the project, and independent but related to the project (SDK reference implementations for instance).
 
 Sub-projects packaged with the main project are within scope of the Due Diligence evaluation. Any sub-project not packaged is outside the scope of the Due Diligence evaluation and must be indicated in the Due Diligence as "un-evalauted" and the reason. TOC members must verify that the main project has sufficient governance of its sub-projects that allows adopters and contributors to understand the stability, maturity, and requirements or criteria to be a sub-project, their relation to the main project, and other information necessary commensurate with the maturity level of the project.
 
@@ -181,7 +230,9 @@ In the course of conducting a project's Due Diligence, you may become aware of l
 
 #### Graduated project security audits
 
-TOC members who sponsor projects seeking graduation are expected to review the results of the audit to confirm the project has resolved all critical and high findings at a minimum. Additional findings are expected to be tracked for resolution by the project. In reviewing the audit of the project, you may find additional recommendations or deltas in the project's operational security (incident response, PR reviewer guidelines, lack of regression tests, etc.) that should be addressed. These are typically non-blocking, however you should take care to note them within the Due Diligence PR after conveying their need and importance of completion to the project. You may reach out to TAG Security for assistance in identifying these areas or reach out to a TOC member with a background in Security.
+Projects request the required Graduation Third Party Security Review through the [CNCF Service Desk](https://cncfservicedesk.atlassian.net/servicedesk/customer/portal/1). CNCF staff and the TOC coordinate scheduling and funding with TAG Security and Compliance and third-party security partners.
+
+When a review is complete, the public audit is stored in the project's `cncf/toc` folder and linked from the project's public lifecycle record. The project's `.project` repository links back to the `cncf/toc` artifact. TOC assignees for projects seeking graduation review the public audit to confirm the project has resolved all critical and high findings at a minimum. Additional findings are expected to be tracked for resolution by the project. In reviewing the audit, you may find additional recommendations or deltas in operational security (incident response, PR reviewer guidelines, lack of regression tests, etc.) that should be addressed. These are typically non-blocking, however you should note them within the Due Diligence PR after conveying their need and importance to the project. Do not link private Service Desk tickets or unpublished findings in public Due Diligence.
 
 #### Specification projects
 
@@ -256,7 +307,7 @@ The TOC member(s) may then file the PR and place it in draft until the Adopter I
 
 #### Engaging TAGs
 
-If the project has previously engage with a TAG, the TOC may request an update or summary regarding the engagement and the TAG's assessment of the project in the context of the domain of the project. For instance, a policy-as-code project may present to TAG Security, TAG Security may summarize their recommendations to the project and link to supplemental material (like the project's self-assessment or joint-assessment) which is then added in the Due Diligence PR. 
+If the project has previously engage with a TAG, the TOC may request an update or summary regarding the engagement and the TAG's assessment of the project in the context of the domain of the project. For instance, a policy-as-code project may present to TAG Security, TAG Security may summarize their recommendations to the project and link to supplemental material (like the project's self-assessment or joint-assessment) which is then added in the Due Diligence PR.
 
 Feedback by the TAG is encouraged prior to Due Diligence being initiated, as requesting feedback when Due Diligence is occurring may prolong the Due Diligence process. It is expected that the project will have completed all criteria prior to applying, if this is not the case, Due Diligence should not commence.
 
@@ -264,7 +315,7 @@ Feedback by the TAG is encouraged prior to Due Diligence being initiated, as req
 
 In order to appropriately ascertain the adoption of a project, the TOC interviews a sampling of the project's adopters to understand how it is being used, what problems it is solving, the ease of adoption and integration, the community and contribution experience, and learn how adopters are experiencing the project's maturity level.
 
-As part of the application process, projects are required to submit 5-7 potential adopters via the [Adopter Submission Form](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/edit). The TOC member(s) begin reaching out to these adopters to be interviewed and work with the TAB in conducting the interview. The TOC, with support from CNCF staff and the TAB, is responsible for engaging adopters, gathering publication consent, scheduling, conducting, summarizing, gathering final approval, and including the approved summary of the interview within the Due Diligence.
+As part of the application process, projects are required to submit 5-7 potential adopters via the [Adopter Submission Form](https://docs.google.com/forms/d/1n1oLC6IKj5-7S_xeEjIdEjbtS9SWniuAo7IIOyLFuK8/edit). Before requesting new interviews, the TOC member(s) should review the maintained adopter evidence record for current interviews, CNCF case studies, and TAB Reference Architectures. Existing evidence may be reused when it is current, independent, and relevant to the requested level. The TOC may still request additional perspectives or a short update. The TOC member(s) begin reaching out to these adopters to be interviewed and work with the TAB in conducting the interview. The TOC, with support from CNCF staff and the TAB, is responsible for engaging adopters, gathering publication consent, scheduling, conducting, summarizing, gathering final approval, and including the approved summary of the interview within the Due Diligence.
 
 Projects should not coach or instruct adopters with answers to interview questions and may encourage adopters to be open and transparent during the interviews. All interview notes are kept private unless permission is received from the adopter's organization for the notes to be made public.
 
@@ -304,7 +355,7 @@ The goal is to assess whether the spec is implementable, adopted across organiza
 
 #### Recording Responses
 
-**Adopter interviews are expected to be interactive**. The [adopter questions template](toc-templates/template-adopter-questions.md) should serve as a starting point for questions when interviewing, however TOC members are expected to use their best judgement in asking questions, deep diving on responses, and crafting additional questions or skipping others. 
+**Adopter interviews are expected to be interactive**. The [adopter questions template](toc-templates/template-adopter-questions.md) should serve as a starting point for questions when interviewing, however TOC members are expected to use their best judgement in asking questions, deep diving on responses, and crafting additional questions or skipping others.
 
 You may need to record the meeting to fully capture the responses or take sufficient notes that you can summarize the discussion and convey, with enough breadth, how the adopter is using the project, what environments (such as dev, test, prod), their engagement with the project, use, experience, and future plans.
 
@@ -312,7 +363,7 @@ TOC and TAB members are NOT to email questions to adopters in order for them to 
 
 #### Summary Approval
 
-TOC members will summarize responses to the questions asked in a separate, non-public document until the Adopter approves the content. 
+TOC members will summarize responses to the questions asked in a separate, non-public document until the Adopter approves the content.
 
 Once you have summarized the interview, typically about 5 paragraphs in length depending on the detail allowed to be conveyed, share the doc with the interviewee so they have permissions to make any changes. Provide the Interviewee with the doc, ask them to make any changes and provide approval two weeks from the date of sending. This provides you with a timeframe to follow-up with them so that it does not get lost or overlooked.
 
@@ -322,37 +373,31 @@ Once approval is received, the summarized content is copied into the Due Diligen
 
 ### Summarizing the Due Diligence Evaluation
 
-Once you have completed evaluating the project's implementation of the criteria and included the Adopter Interviews, you can summarize the overall evaluation.
+Once you have completed the human review of the generated package, the project's implementation of the criteria, and the Adopter Interviews, you can summarize the overall evaluation.
 
-Evaluation summary is composed of two parts: the Criteria and the Adoption. The evaluation summary should read like an executive summary of the Due Diligence, conveying any notable areas and the assessment of sufficient adoption for the level the project applied. An example structure is provided below:
+Evaluation summary is composed of two parts: the Criteria and the Adoption. The generated package supplies objective evidence; the evaluation summary records the TOC's human judgment based on that evidence. The summary should convey notable areas and the assessment of sufficient adoption for the level the project applied. An example structure is provided below:
 
 > $TOCMEMBER conducted the Due Diligence of $PROJECT who applied for $LEVEL. The project [has/has not] completed the criteria that show its maturity at $LEVEL. The following criteria implementations are noteworthy to call out... $NOTABLES. The following actions were provided to the project that were considered blocking but since resolved... $BLOCKERS. The following recommendations were provided to the project that are non-blocking in the TOC's assessment but should be completed by the project to ensure continued viability of the project... $RECOMMENDATIONS.
-> 
+>
 > The adopter interviews reflect a project [in use/too early] for the level which the project applied. They show ... $INTERVIEWSUMMARY.
-> 
+>
 > [The TOC has found the project to have satisfied the criteria for $LEVEL/ The TOC's evaluation of the project shows a needed focus to complete the outstanding blockers and reapply when the following conditions are met ... $CONDITIONS].
 
 ## TOC Internal Review
 
 Once the TOC member(s) has completed the Due Diligence, they should create a PR in their personal TOC repo and share the link with the TOC for review. The TOC member(s) should move the project's card on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9) to "TOC Review".
 
-The TOC member(s) should craft a slack message thread that provides the project name, level applied, links to the PR and issue, and thread any additional call outs, questions, or potential issues warranting further discussion not otherwise captured in the PR. The internal review is expected to last 1 week, assuming no issues are brought up. 
+The TOC member(s) should craft a slack message thread that provides the project name, level applied, links to the PR and issue, and thread any additional call outs, questions, or potential issues warranting further discussion not otherwise captured in the PR. The internal review is expected to last 1 week, assuming no issues are brought up.
 
 The TOC member(s) is responsible for updating the project with the change in status for internal review.
 
 ### Reapplication
 
-In the event a project was not ready to move levels after the Due Diligence was completed and the project has reapplied through an issue, the previous or new TOC member(s) assigned will initiate a new Due Diligence based on the previous one. The TOC should refresh the prior evaluations with corresponding dates to show changes and improvements and amend the evaluation statements accordingly. 
-
-## Public Comment Period
-
-Assuming no issues have come up during the TOC internal review, the TOC member may put the Due Diligence out for public comment. The TOC member(s) should move the project's card on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9) to "Public Comment".
- 
-TOC members are to leverage the [public comment template](toc-templates/template-dd-public-comment.md) and be mindful of the timeline to consider if a freeze is in effect or soon will be. All public comment messages are to be sent on the [TOC public mailing list](https://lists.cncf.io/g/cncf-toc/topics).  Once sent, they should be linked on the PR and the project notified.
+In the event a project was not ready to move levels after the Due Diligence was completed and the project has reapplied through an issue, the previous or new TOC member(s) assigned will initiate a new Due Diligence based on the maintained lifecycle record and previous due diligence. The TOC should refresh the prior evaluations with corresponding dates to show changes and improvements and amend the evaluation statements accordingly.
 
 ## Voting
 
-Once the public comment period is complete, the TOC member needs to adjudicate any responses and comments on the PR. Provided no new or blocking information has been shared, the TOC member should request CNCF Staff to initiate voting on the PR, at which point the project's card on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9) to "Voting". 
+After the public DD issue comments have been adjudicated and the TOC internal review is complete, the TOC assignee should request CNCF Staff to initiate voting on the PR. The project's card is moved to "Voting" on the [Application to Move Levels board](https://github.com/orgs/cncf/projects/27/views/9).
 
 TOC members, especially those who filed the PR, need to record their vote by the thumbs up or thumbs down on the PR comment where gitvote was initiated.
 

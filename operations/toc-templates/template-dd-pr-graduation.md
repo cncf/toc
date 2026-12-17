@@ -1,10 +1,27 @@
 # $PROJECT Graduation Due Diligence
 
 - Link to [Graduation application issue]()
+- Public lifecycle record: `projects/$PROJECT_FOLDER/lifecycle/lifecycle-record.md` ($LINK)
+- Generated quarterly Due Diligence package: `projects/$PROJECT_FOLDER/lifecycle/due-diligence/YYYY-QN.md` ($LINK)
+- Package generation date: YYYY-MM-DD
+- Lifecycle record snapshot date: YYYY-MM-DD
 
 <!-- This template provides the TOC with the outline for completing due diligence of a project to move levels. This universal template is designed to capture all criteria so the TOC may ensure prior level criteria do not regress. As part of completing the due diligence, the TOC member should update the template to convey the level the project applied for the criteria by bolding the level indicated where the criteria is relevant. -->
 
 ## Graduation Evaluation Summary for $PROJECT
+
+### Generated package review
+
+_The generated package supplies objective facts and evidence links. The TOC assignee verifies those facts and completes the human evaluation fields. Do not link private readiness views, private interview notes, unpublished security findings, or private Service Desk tickets._
+
+- Cohort: YYYY-QN
+- Package status: Current / Refreshed / Stale / Missing
+- Record status: Current / Current with gaps / Stale / Missing
+- Objective evidence gaps: $GAPS
+- Evidence gaps resolved during human review: $RESOLVED
+- Criteria requiring reviewer confirmation: $CONFIRMATION
+- Prior readiness guidance or invitation: $LINK, or none
+- Human review status: Not started / In progress / Complete
 
 ### Criteria Evaluation
 
@@ -12,7 +29,7 @@ _$TOCMEMBER conducted the due diligence of $PROJECT who applied for $LEVEL. The 
 
 ### Adoption Evaluation
 
-_The adopter interviews reflect a project [in use/too early] for the level which the project applied. They show ... $INTERVIEWSUMMARY._
+_The maintained adopter evidence and adopter interviews reflect a project [in use/too early] for the level which the project applied. They show ... $INTERVIEWSUMMARY._
 
 ### Final Assessment
 
@@ -29,18 +46,20 @@ _[The TOC has found the project to have satisfied the criteria for $LEVEL/ The T
 
 <!-- (Project assertion goes here) -->
 
+- [ ] **Optional: provide a current [General Technical Review (GTR)](../project-reviews/general-technical-questions.md).**
+  - This was most recently revised on DD-MMM-YYYY. The snapshot is available in this repo at `projects/$PROJECT/tech-review/YYYY-MM-DD.md` ($LINK).
+  - A GTR is a support artifact; it is not required and its absence is not a blocker.
+
+<!-- (Project assertion goes here) -->
+
+- [ ] **Optional: provide a current [Governance Review](../project-reviews/governance-review-template.md).**
+  - This was most recently revised on DD-MMM-YYYY and can be discovered at $LINK.
+  - A Governance Review is a support artifact; it is not required and its absence is not a blocker.
+
+<!-- (Project assertion goes here) -->
+
 ### Required
 
-
-- [ ] **Complete a [General Technical Review (GTR)](../project-reviews/general-technical-questions.md).**
-  - This was most recently revised on DD-MMM-YYYY. The snapshot is available in this repo at `projects/$PROJECT/tech-review/YYYY-MM-DD.md` ($LINK).
-
-<!-- (Project assertion goes here) -->
-
-- [ ] **Complete a [Governance Review](../project-reviews/governance-review-template.md).**
-  - This was most recently revised on DD-MMM-YYYY and can be discovered at $LINK.
-
-<!-- (Project assertion goes here) -->
 
 - [ ]  **All project metadata and resources are [vendor-neutral](https://contribute.cncf.io/maintainers/community/vendor-neutrality/).**
 
@@ -53,7 +72,7 @@ _[The TOC has found the project to have satisfied the criteria for $LEVEL/ The T
 
 - [ ] **Due Diligence Review.**
 
-Completion of this due diligence document, resolution of concerns raised, and presented for public comment satisfies the Due Diligence Review criteria.
+Completion of this due diligence document, resolution of concerns raised, and inclusion of the public DD issue comment period satisfies the Due Diligence Review criteria.
 
 - [ ] **Additional documentation as appropriate for project type, e.g.: installation documentation, end user documentation, reference implementation and/or code samples.**
 
@@ -250,6 +269,10 @@ Note: this section may be augmented by a joint-assessment performed by TAG Secur
 
 - [ ] **Third Party Security Review.**
 
+  - Service Desk review status: Not requested / Requested / Scheduled / In progress / Complete
+  - Public audit stored in the project's `cncf/toc` folder: $LINK
+  - `.project` link back to the public audit: $LINK
+  - Review completion date: YYYY-MM-DD
   - [ ] Moderate and low findings from the Third Party Security Review are planned/tracked for resolution as well as overall thematic findings, such as: improving project contribution guide providing a PR review guide to look for memory leaks and other vulnerabilities the project may be susceptible to by design or language choice ensuring adequate test coverage on all PRs.
 
 <!-- (TOC Evaluation goes here) -->

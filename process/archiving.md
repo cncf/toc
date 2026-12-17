@@ -6,7 +6,7 @@ This process applies to CNCF projects as a whole. Archiving an individual [sub-p
 
 ## Triggering a Review to Archive 
 
-CNCF TOC may also look at a variety of signals, including but not limited to:
+CNCF TOC may also look at a variety of signals maintained under the [Continual Project Lifecycle Framework](../operations/continual-project-lifecycle.md), including but not limited to:
 * [CNCF Project health dashboard](https://projecthealth.cncf.io/)
 * If the project would currently meet criteria for acceptance to CNCF
 * Requests to archive by anyone in the wider CNCF community
@@ -15,7 +15,7 @@ CNCF TOC may also look at a variety of signals, including but not limited to:
 * Public mailing list activity
 * Adoption stats
 
-Automated systems and the references above can trigger a review by the TOC. For example a project might be very mature and close to feature complete, which would be different from general inactiveness. The archival process itself remains manual with close attention to the details by TOC.
+Automated systems and the references above can trigger a review by the TOC. For example a project might be very mature and close to feature complete, which would be different from general inactiveness. A signal triggers verification and recovery-first support, not automatic archival. The archival process itself remains manual with close attention to the details by TOC and requires an explicit TOC vote.
 
 ## Archiving Process
 

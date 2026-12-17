@@ -2,7 +2,7 @@
 
 v1.0
 
-CNCF Technical Advisory Groups (TAGs) help with Project Reviews for new projects interested in joining the CNCF, as well as projects moving between maturity levels.
+CNCF Technical Advisory Groups (TAGs) help with Project Reviews for new projects interested in joining the CNCF, as well as projects moving between maturity levels. These reviews support the TOC's Due Diligence and quarterly readiness work under the [Continual Project Lifecycle Framework](../continual-project-lifecycle.md); TAGs do not own maturity decisions.
 
 ## Project Reviews
 
