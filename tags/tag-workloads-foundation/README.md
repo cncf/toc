@@ -10,14 +10,14 @@ To define and advance practices and standards for fundamental cloud native workl
 
 ## Leadership
 ### Chairs
-- Marlow Warnicke (**[@catblade](https://github.com/catblade)**), NVIDIA (Term: 2026-06-09 - 2028-06-30)
-- Paco Xu (**[@pacoxu](https://github.com/pacoxu)**) (Term: 2025-07-01 - 2027-06-30)
-- Yuan Tang (**[@terrytangyuan](https://github.com/terrytangyuan)**), TensorScale (Term: 2025-07-01 - 2027-06-30)
+- Marlow Warnicke (Weston) (**[@catblade](https://github.com/catblade)**), SchedMD LLC (Term: 2026-06-09 - 2028-06-30)
+- Paco Xu (**[@pacoxu](https://github.com/pacoxu)**), DaoCloud Network Technology Co., Ltd. (Term: 2025-07-01 - 2027-06-30)
+- Yuan (Terry) Tang (**[@terrytangyuan](https://github.com/terrytangyuan)**), TensorScale AI, Inc. (Term: 2025-07-01 - 2027-06-30)
 ### Tech Leads
-- Pavan Madduri (**[@pmady](https://github.com/pmady)**), W.W.Grainger (Term: 2026-07-07 - 2028-07-06)
-- Hongcai Ren (**[@RainbowMango](https://github.com/RainbowMango)**) (Term: 2025-07-02 - 2027-06-30)
-- Kante Yin (**[@kerthcet](https://github.com/kerthcet)**) (Term: 2025-07-02 - 2027-06-30)
-- Rajas Kakodkar (**[@rajaskakodkar](https://github.com/rajaskakodkar)**) (Term: 2025-07-02 - 2027-06-30)
+- Pavan Madduri (**[@pmady](https://github.com/pmady)**), W.W. Grainger, Inc. (Term: 2026-07-07 - 2028-07-06)
+- Ren Hongcai (**[@RainbowMango](https://github.com/RainbowMango)**), Huawei Technologies Co., Ltd (Term: 2025-07-02 - 2027-06-30)
+- kante yin (**[@kerthcet](https://github.com/kerthcet)**), hiverge.ai (Term: 2025-07-02 - 2027-06-30)
+- Rajas Kakodkar (**[@rajaskakodkar](https://github.com/rajaskakodkar)**), VMware LLC (Term: 2025-07-02 - 2027-06-30)
 - Stephen Rust (**[@srust](https://github.com/srust)**) (Term: 2026-07-07 - 2028-07-06)
 
 ## Meetings
