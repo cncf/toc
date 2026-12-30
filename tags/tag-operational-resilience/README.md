@@ -10,15 +10,15 @@ Observability, Management, Business Continuity, Resource Optimization, Cost Effi
 
 ## Leadership
 ### Chairs
-- Alolita Sharma (**[@alolita](https://github.com/alolita)**) (Term: 2026-06-09 - 2028-06-30)
-- Carol Valencia (**[@krol3](https://github.com/krol3)**) (Term: 2026-06-09 - 2028-06-30)
-- Saiyam Pathak (**[@saiyam1814](https://github.com/saiyam1814)**) (Term: 2025-07-01 - 2027-06-30)
+- Alolita Sharma (**[@alolita](https://github.com/alolita)**), Apple Inc. (Term: 2026-06-09 - 2028-06-30)
+- Carolina Valencia (**[@krol3](https://github.com/krol3)**), krolcloud (Term: 2026-06-09 - 2028-06-30)
+- Saiyam Pathak (**[@saiyam1814](https://github.com/saiyam1814)**), vCluster (Term: 2025-07-01 - 2027-06-30)
 ### Tech Leads
-- Chad Crowell (**[@chadmcrowell](https://github.com/chadmcrowell)**) (Term: 2026-07-07 - 2028-07-06)
-- Diana Todea (**[@didiViking](https://github.com/didiViking)**), VictoriaMetrics (Term: 2026-07-07 - 2028-07-06)
-- Niki Manoledaki (**[@nikimanoledaki](https://github.com/nikimanoledaki)**), Grafana Labs (Term: 2026-07-07 - 2028-07-06)
+- Chad Crowell (**[@chadmcrowell](https://github.com/chadmcrowell)**), Akamai Technologies (Term: 2026-07-07 - 2028-07-06)
+- Virginia-Diana Todea (**[@didiViking](https://github.com/didiViking)**), VictoriaMetrics (Term: 2026-07-07 - 2028-07-06)
+- Niki Manoledaki (**[@nikimanoledaki](https://github.com/nikimanoledaki)**), Raintank, Inc. – Grafana Labs (Term: 2026-07-07 - 2028-07-06)
 - Matt Young (**[@halcyondude](https://github.com/halcyondude)**) (Term: 2025-07-02 - 2027-06-30)
-- Nabarun Pal (**[@palnabarun](https://github.com/palnabarun)**), Broadcom (Term: 2025-07-02 - 2027-06-30)
+- Nabarun Pal (**[@palnabarun](https://github.com/palnabarun)**), Broadcom Inc (Term: 2025-07-02 - 2027-06-30)
 
 ## Meetings
 - **TAG Operational Resilience Meetings**: [Calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/tag-operational-resilience?view=list) | [Recordings](https://www.youtube.com/@cncfTAGOperationalResilience) | [Meeting Notes and Agenda](https://notes.cncf.io/archive/PCPgM-CMR0aBLhSQlQjD0w)

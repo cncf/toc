@@ -12,14 +12,14 @@ Security hygiene, Policy-as-code, Compliance, Auditing, Threat Modeling, Secure 
 ### Chairs
 - Evan Anderson (**[@evankanderson](https://github.com/evankanderson)**), Custcodian (Term: 2026-06-09 - 2028-06-30)
 - John Kjell (**[@jkjell](https://github.com/jkjell)**), Control-Plane.io (Term: 2025-07-02 - 2027-06-30)
-- Marina Moore (**[@mnm678](https://github.com/mnm678)**), Edera (Term: 2025-07-01 - 2027-06-30)
+- Marina Moore (**[@mnm678](https://github.com/mnm678)**) (Term: 2025-07-01 - 2027-06-30)
 ### Tech Leads
-- Andrew McNamara (**[@arewm](https://github.com/arewm)**), Red Hat (Term: 2026-07-07 - 2028-07-06)
+- Andrew McNamara (**[@arewm](https://github.com/arewm)**), Red Hat LLC (Term: 2026-07-07 - 2028-07-06)
 - Justin Cappos (**[@JustinCappos](https://github.com/JustinCappos)**), New York University (Term: 2025-07-02 - 2027-06-30)
 - Maxime Coquerel (**[@zigmax](https://github.com/zigmax)**) (Term: 2026-07-07 - 2028-07-06)
-- Sherine Khoury (**[@sherine-k](https://github.com/sherine-k)**) (Term: 2026-07-07 - 2028-07-06)
-- Shuting Zhao (**[@realshuting](https://github.com/realshuting)**), Nirmata (Term: 2026-07-07 - 2028-07-06)
-- Yoshiyuki Tabata (**[@y-tabata](https://github.com/y-tabata)**), Hitachi (Term: 2026-07-07 - 2028-07-06)
+- Sherine Khoury (**[@sherine-k](https://github.com/sherine-k)**), Red Hat LLC (Term: 2026-07-07 - 2028-07-06)
+- Shuting Zhao (**[@realshuting](https://github.com/realshuting)**), Nirmata, Inc. (Term: 2026-07-07 - 2028-07-06)
+- Yoshiyuki Tabata (**[@y-tabata](https://github.com/y-tabata)**), Hitachi, Ltd. (Term: 2026-07-07 - 2028-07-06)
 
 ## Meetings
 - **TAG Security and Compliance Meetings**: [Calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/tag-security-and-compliance?view=list) | [Recordings](https://www.youtube.com/@CNCFTAGSecurityandCompliance) | [Meeting Notes and Agenda](https://docs.google.com/document/d/1M4bPKmjothdFFnhV3ox7uiur50faDDh909UlEpdk5JQ/edit?tab=t.0)
