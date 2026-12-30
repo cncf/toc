@@ -13,5 +13,6 @@ approvers:
   - riaankleinhans
   - sherine-k
   - y-tabata
+  - zigmax
 labels:
   - tag/security-and-compliance
