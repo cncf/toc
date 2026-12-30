@@ -1,6 +1,7 @@
 # @cncf/tag-workloads-foundation-leads own this TAG directory (see .github/CODEOWNERS). Root OWNERS still apply.
 approvers:
   - castrojo
+  - catblade
   - jeefy
   - kerthcet
   - krook

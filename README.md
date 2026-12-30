@@ -19,7 +19,7 @@ The technical direction of the ecosystem is problem-centric. We encourage and su
 * **Jeremy Rickard** (term: 2 years - start date: 3/4/2025 - 3/4/2027) [GB-appointed]
 * **Joseph Sandoval** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [GB-appointed]
 * **Karena Angell** (term: 2 years - start date: 3/4/2025 - 3/4/2027) [GB-appointed][TOC Chair]
-* **Kevin Wang** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [GB-appointed]
+* **Kevin Wang** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [GB-appointed][TOC Vice-Chair]
 * **Mario Fahlandt** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [GB-appointed]
 * **Mauricio Salatino** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [Maintainer-appointed]
 
@@ -34,17 +34,17 @@ Election [schedule](operations/election-schedule.md)
 
 ## TAG / TCG Liaisons
 
-* **Karena Angell** ([@angellk](https://github.com/angellk)) — TAG Security and Compliance
-* **Brandt Keller** ([@brandtkeller](https://github.com/brandtkeller)) — TAG Infrastructure, TCG Platform Engineering
-* **Faseela K** ([@kfaseela](https://github.com/kfaseela)) — TAG Infrastructure, TAG Operational Resilience, TCG Environmental Sustainability
-* **Alex Chircop** ([@chira001](https://github.com/chira001)) — TAG Workloads Foundation, TAG Infrastructure, TCG Platform Engineering
-* **Kevin Wang** ([@kevin-wangzefeng](https://github.com/kevin-wangzefeng)) — TCG Artificial Intelligence, TCG Environmental Sustainability
-* **Mauricio Salatino** ([@salaboy](https://github.com/salaboy)) — TAG Developer Experience, TAG Operational Resilience, TCG Artificial Intelligence
-* **Mario Fahlandt** ([@mfahlandt](https://github.com/mfahlandt)) — TAG Security and Compliance, TAG Operational Resilience, TCG Software Supply Chain Security
-* **Chad Beaudin** ([@chadbeaudin](https://github.com/chadbeaudin)) — TAG Operational Resilience, TAG Workloads Foundation
 * **Ahmed Bebars** ([@abebars](https://github.com/abebars)) — TAG Developer Experience
-* **Jeremy Rickard** ([@jeremyrickard](https://github.com/jeremyrickard)) — TAG Workloads Foundation, TAG Operational Resilience
+* **Alex Chircop** ([@chira001](https://github.com/chira001)) — TAG Infrastructure, TAG Workloads Foundation, TCG Platform Engineering
+* **Brandt Keller** ([@brandtkeller](https://github.com/brandtkeller)) — TAG Infrastructure, TCG Platform Engineering
+* **Chad Beaudin** ([@chadbeaudin](https://github.com/chadbeaudin)) — TAG Operational Resilience, TAG Workloads Foundation
+* **Faseela K** ([@kfaseela](https://github.com/kfaseela)) — TAG Infrastructure, TAG Operational Resilience, TCG Environmental Sustainability
+* **Jeremy Rickard** ([@jeremyrickard](https://github.com/jeremyrickard)) — TAG Operational Resilience, TAG Workloads Foundation
 * **Joseph Sandoval** ([@jrsapi](https://github.com/jrsapi)) — TAG Developer Experience, TAG Workloads Foundation
+* **Karena Angell** ([@angellk](https://github.com/angellk)) — TAG Security and Compliance
+* **Kevin Wang** ([@kevin-wangzefeng](https://github.com/kevin-wangzefeng)) — TCG Artificial Intelligence, TCG Environmental Sustainability
+* **Mario Fahlandt** ([@mfahlandt](https://github.com/mfahlandt)) — TAG Operational Resilience, TAG Security and Compliance, TCG Software Supply Chain Security
+* **Mauricio Salatino** ([@salaboy](https://github.com/salaboy)) — TAG Developer Experience, TAG Operational Resilience, TCG Artificial Intelligence
 
 ## Projects
 
