@@ -10,7 +10,7 @@ tags: # Technical Advisory Groups
         - github: danieloh30
           lfx_id:
           name: Daniel Oh
-          company:
+          company: IBM
           email:
           term:
             start: "2025-07-01"
@@ -18,7 +18,7 @@ tags: # Technical Advisory Groups
         - github: graz-dev
           lfx_id:
           name: Graziano Casto
-          company:
+          company: Akuity, Inc.
           email:
           term:
             start: "2026-06-09"
@@ -26,7 +26,7 @@ tags: # Technical Advisory Groups
         - github: SwEngin
           lfx_id:
           name: Mona Borham
-          company: Mona Borham
+          company:
           email:
           term:
             start: "2025-07-01"
@@ -35,11 +35,11 @@ tags: # Technical Advisory Groups
         - github: joshuabezaleel
           lfx_id:
           name: Joshua Bezaleel Abednego
-          company:
+          company: GoTo Financial
           email:
           term:
             start: "2025-07-02"
-            end: "2027-06-30"    
+            end: "2027-06-30"
         - github: julsemaan
           lfx_id:
           name: Julien Semaan
@@ -51,15 +51,15 @@ tags: # Technical Advisory Groups
         - github: kdubois
           lfx_id:
           name: Kevin Dubois
-          company:
+          company: IBM
           email:
           term:
             start: "2026-07-07"
             end: "2028-07-06"
         - github: cloudmelon
           lfx_id:
-          name: Mélony QIN
-          company:
+          name: Mélony Y. Qin
+          company: iMelonArt
           email:
           term:
             start: "2025-07-02"
@@ -67,7 +67,7 @@ tags: # Technical Advisory Groups
         - github: stmcginnis
           lfx_id:
           name: Sean McGinnis
-          company:
+          company: Lambda
           email:
           term:
             start: "2026-07-07"
@@ -114,7 +114,7 @@ tags: # Technical Advisory Groups
         - github: GenPage
           lfx_id:
           name: Dylan Page
-          company:
+          company: San Francisco Compute
           email:
           term:
             start: "2025-07-01"
@@ -122,7 +122,7 @@ tags: # Technical Advisory Groups
         - github: kashifest
           lfx_id:
           name: Kashif Khan
-          company:
+          company: Ericsson
           email:
           term:
             start: "2025-07-01"
@@ -139,7 +139,7 @@ tags: # Technical Advisory Groups
         - github: alexagriffith
           lfx_id:
           name: Alexa Griffith
-          company:
+          company: Red Hat
           email:
           term:
             start: "2025-07-02"
@@ -147,7 +147,7 @@ tags: # Technical Advisory Groups
         - github: aojea
           lfx_id:
           name: Antonio Ojea
-          company:
+          company: Google LLC
           email:
           term:
             start: "2025-07-02"
@@ -155,22 +155,22 @@ tags: # Technical Advisory Groups
         - github: joshgav
           lfx_id:
           name: Josh Gavant
-          company:
+          company: Red Hat LLC
           email:
           term:
             start: "2026-09-23"
             end: "2028-07-06"
         - github: moezdil
           lfx_id:
-          name: Mesut Özdil
-          company:
+          name: Mesut Oezdil
+          company: HAMi
           email: mesudozdil@gmail.com
           term:
             start: "2026-07-07"
             end: "2028-07-06"
         - github: thschue
           lfx_id:
-          name: Thomas Schuetz
+          name: Thomas Schütz
           company: TSC Labs
           email:
           term:
@@ -179,7 +179,7 @@ tags: # Technical Advisory Groups
         - github: hzxuzhonghu
           lfx_id:
           name: Zhonghu Xu
-          company:
+          company: Alibaba (China) Co., Ltd. / 阿里巴巴（中国）有限公司
           email:
           term:
             start: "2025-07-02"
@@ -225,15 +225,15 @@ tags: # Technical Advisory Groups
         - github: alolita
           lfx_id:
           name: Alolita Sharma
-          company:
+          company: Apple Inc.
           email:
           term:
             start: "2026-06-09"
             end: "2028-06-30"
         - github: krol3
           lfx_id:
-          name: Carol Valencia
-          company:
+          name: Carolina Valencia
+          company: krolcloud
           email:
           term:
             start: "2026-06-09"
@@ -241,7 +241,7 @@ tags: # Technical Advisory Groups
         - github: saiyam1814
           lfx_id:
           name: Saiyam Pathak
-          company:
+          company: vCluster
           email:
           term:
             start: "2025-07-01"
@@ -250,14 +250,14 @@ tags: # Technical Advisory Groups
         - github: chadmcrowell
           lfx_id:
           name: Chad Crowell
-          company:
+          company: Akamai Technologies
           email:
           term:
             start: "2026-07-07"
             end: "2028-07-06"
         - github: didiViking
           lfx_id:
-          name: Diana Todea
+          name: Virginia-Diana Todea
           company: VictoriaMetrics
           email:
           term:
@@ -266,7 +266,7 @@ tags: # Technical Advisory Groups
         - github: nikimanoledaki
           lfx_id: https://openprofile.dev/profile/nixkim
           name: Niki Manoledaki
-          company: Grafana Labs
+          company: Raintank, Inc. – Grafana Labs
           email: hello@nikimanoledaki.com
           term:
             start: "2026-07-07"
@@ -282,7 +282,7 @@ tags: # Technical Advisory Groups
         - github: palnabarun
           lfx_id:
           name: Nabarun Pal
-          company: Broadcom
+          company: Broadcom Inc
           email: pal.nabarun95@gmail.com
           term:
             start: "2025-07-02"
@@ -368,7 +368,7 @@ tags: # Technical Advisory Groups
         - github: mnm678
           lfx_id:
           name: Marina Moore
-          company: Edera
+          company:
           email: mnm678@gmail.com
           term:
             start: "2025-07-01"
@@ -377,7 +377,7 @@ tags: # Technical Advisory Groups
         - github: arewm
           lfx_id:
           name: Andrew McNamara
-          company: Red Hat
+          company: Red Hat LLC
           email:
           term:
             start: "2026-07-07"
@@ -401,7 +401,7 @@ tags: # Technical Advisory Groups
         - github: sherine-k
           lfx_id:
           name: Sherine Khoury
-          company:
+          company: Red Hat LLC
           email:
           term:
             start: "2026-07-07"
@@ -409,7 +409,7 @@ tags: # Technical Advisory Groups
         - github: realshuting
           lfx_id:
           name: Shuting Zhao
-          company: Nirmata
+          company: Nirmata, Inc.
           email:
           term:
             start: "2026-07-07"
@@ -417,7 +417,7 @@ tags: # Technical Advisory Groups
         - github: y-tabata
           lfx_id:
           name: Yoshiyuki Tabata
-          company: Hitachi
+          company: Hitachi, Ltd.
           email: yoshiyuki.tabata.jy@hitachi.com
           term:
             start: "2026-07-07"
@@ -501,8 +501,8 @@ tags: # Technical Advisory Groups
       chairs:
         - github: catblade
           lfx_id:
-          name: Marlow Warnicke
-          company: NVIDIA
+          name: Marlow Warnicke (Weston)
+          company: SchedMD LLC
           email: catblade@gmail.com
           term:
             start: "2026-06-09"
@@ -510,15 +510,15 @@ tags: # Technical Advisory Groups
         - github: pacoxu
           lfx_id:
           name: Paco Xu
-          company:
+          company: DaoCloud Network Technology Co., Ltd.
           email:
           term:
             start: "2025-07-01"
             end: "2027-06-30"
         - github: terrytangyuan
           lfx_id:
-          name: Yuan Tang
-          company: "TensorScale"
+          name: Yuan (Terry) Tang
+          company: TensorScale AI, Inc.
           email: terrytangyuan@gmail.com
           term:
             start: "2025-07-01"
@@ -527,23 +527,23 @@ tags: # Technical Advisory Groups
         - github: pmady
           lfx_id:
           name: Pavan Madduri
-          company: W.W.Grainger
+          company: W.W. Grainger, Inc.
           email: pavanmadduri27@gmail.com
           term:
             start: "2026-07-07"
             end: "2028-07-06"
         - github: RainbowMango
           lfx_id:
-          name: Hongcai Ren
-          company:
+          name: Ren Hongcai
+          company: Huawei Technologies Co., Ltd
           email:
           term:
             start: "2025-07-02"
             end: "2027-06-30"
         - github: kerthcet
           lfx_id:
-          name: Kante Yin
-          company:
+          name: kante yin
+          company: hiverge.ai
           email:
           term:
             start: "2025-07-02"
@@ -551,7 +551,7 @@ tags: # Technical Advisory Groups
         - github: rajaskakodkar
           lfx_id:
           name: Rajas Kakodkar
-          company:
+          company: VMware LLC
           email:
           term:
             start: "2025-07-02"
