@@ -29,18 +29,23 @@ func main() {
 	basePath := flag.String("base", "", "tags.yaml from before the change")
 	headPath := flag.String("head", "tags.yaml", "the changed tags.yaml")
 	committeesPath := flag.String("committees", "", "committees.yaml from cncf/.project")
-	generated := flag.Bool("generated", false, "the change comes from the automation that copies committees.yaml")
+	generatedPath := flag.String("generated", "", "tags.yaml as automation wrote it from committees.yaml, if it did")
 	flag.Parse()
 
 	base, baseErr := load(*basePath, parseTags)
 	head, headErr := load(*headPath, parseTags)
 	committees, committeesErr := load(*committeesPath, parseCommittees)
+	var generated lists
+	var generatedErr error
+	if *generatedPath != "" {
+		generated, generatedErr = load(*generatedPath, parseTags)
+	}
 
 	var problems []problem
-	if err := errors.Join(baseErr, headErr, committeesErr); err != nil {
+	if err := errors.Join(baseErr, headErr, committeesErr, generatedErr); err != nil {
 		problems = []problem{{line: 1, text: err.Error()}}
 	} else {
-		problems = check(base, head, committees, *generated)
+		problems = check(base, head, committees, generated)
 	}
 	for _, p := range problems {
 		fmt.Println(p.annotation(*headPath))
@@ -59,6 +64,9 @@ const (
 	techLeads = "tech leads"
 	liaisons  = "TOC liaisons"
 )
+
+// lists holds the people in every checked list of a file.
+type lists map[list][]person
 
 // person is an entry of a list. Liaisons have no company and no term.
 type person struct {
@@ -90,19 +98,37 @@ func find(people []person, github string) (person, bool) {
 	return people[i], true
 }
 
-func load(path string, parse func([]byte) (map[list][]person, error)) (map[list][]person, error) {
+// known returns the names that a person has in any list of the files, and the
+// companies that they have as a liaison or as a leader. Liaisons have no company.
+func known(github string, liaison bool, files ...lists) (names, companies []string) {
+	for _, file := range files {
+		for l, people := range file {
+			p, ok := find(people, github)
+			if !ok {
+				continue
+			}
+			names = append(names, p.Name)
+			if (l.role == liaisons) == liaison {
+				companies = append(companies, p.Company)
+			}
+		}
+	}
+	return names, companies
+}
+
+func load(path string, parse func([]byte) (lists, error)) (lists, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	lists, err := parse(data)
+	out, err := parse(data)
 	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
 	}
-	return lists, nil
+	return out, nil
 }
 
-func parseTags(data []byte) (map[list][]person, error) {
+func parseTags(data []byte) (lists, error) {
 	var file struct {
 		Tags []struct {
 			Dir        string `yaml:"dir"`
@@ -121,16 +147,16 @@ func parseTags(data []byte) (map[list][]person, error) {
 	if len(file.Tags) == 0 {
 		return nil, errors.New("no TAGs found")
 	}
-	lists := make(map[list][]person)
+	out := make(lists)
 	for _, t := range file.Tags {
-		if _, used := lists[list{t.Dir, chairs}]; used || t.Dir == "" {
+		if _, used := out[list{t.Dir, chairs}]; used || t.Dir == "" {
 			return nil, fmt.Errorf("every TAG needs its own dir, found %q", t.Dir)
 		}
-		lists[list{t.Dir, chairs}] = t.Leadership.Chairs
-		lists[list{t.Dir, techLeads}] = t.Leadership.TechLeads
-		lists[list{t.Dir, liaisons}] = t.Contact.Liaisons
+		out[list{t.Dir, chairs}] = t.Leadership.Chairs
+		out[list{t.Dir, techLeads}] = t.Leadership.TechLeads
+		out[list{t.Dir, liaisons}] = t.Contact.Liaisons
 	}
-	return lists, nil
+	return out, nil
 }
 
 type member struct {
@@ -164,7 +190,7 @@ func (t team) current() []member {
 	return out
 }
 
-func parseCommittees(data []byte) (map[list][]person, error) {
+func parseCommittees(data []byte) (lists, error) {
 	var file struct {
 		Committees []struct {
 			ID    string `yaml:"id"` // for a TAG, its dir in tags.yaml
@@ -175,12 +201,12 @@ func parseCommittees(data []byte) (map[list][]person, error) {
 	if err := yaml.Unmarshal(data, &file); err != nil {
 		return nil, err
 	}
-	lists := make(map[list][]person)
+	out := make(lists)
 	roles := make(map[string]bool)
 	add := func(tag, role string, p person) {
 		l := list{tag, role}
-		if _, seen := find(lists[l], p.GitHub); !seen {
-			lists[l] = append(lists[l], p)
+		if _, seen := find(out[l], p.GitHub); !seen {
+			out[l] = append(out[l], p)
 			roles[role] = true
 		}
 	}
@@ -205,15 +231,12 @@ func parseCommittees(data []byte) (map[list][]person, error) {
 	if len(roles) != 3 {
 		return nil, errors.New("no chairs, tech leads or TOC liaisons found")
 	}
-	return lists, nil
+	return out, nil
 }
 
-// check returns what is wrong with the change from base to head.
-func check(base, head, committees map[list][]person, generated bool) []problem {
-	advice := "Change " + committeesURL + " first. tags.yaml has to match it."
-	if generated {
-		advice = "It changed after this pull request was generated. Automation will update the pull request."
-	}
+// check returns what is wrong with the change from base to head. generated is
+// tags.yaml as automation wrote it for this change, or nil.
+func check(base, head, committees, generated lists) []problem {
 	var problems []problem
 	report := func(l list, line int, format string, args ...any) {
 		text := fmt.Sprintf(format, args...)
@@ -227,13 +250,19 @@ func check(base, head, committees map[list][]person, generated bool) []problem {
 	}
 	for l, people := range head {
 		if !sameLeaders(base[l], people) {
+			advice := "Change " + committeesURL + " first. tags.yaml has to match it."
+			if written, ok := generated[l]; ok && sameLeaders(written, people) {
+				advice = "It changed after this pull request was generated. Automation will update the pull request."
+			}
 			for _, d := range differences(people, committees[l]) {
 				report(l, d.line, "%s %s", d.text, advice)
 			}
 		}
+		// committees.yaml has no names and companies, so those of a new leader
+		// cannot be checked. Automation corrects them with its next update.
 		for _, p := range people {
-			old, stays := find(base[l], p.GitHub)
-			if stays && !generated && (old.Name != p.Name || old.Company != p.Company) {
+			names, companies := known(p.GitHub, l.role == liaisons, base, generated)
+			if edited(names, p.Name) || edited(companies, p.Company) {
 				report(l, p.line, "the name and company of %q come from their LFX profile. Change them at %s.", p.GitHub, profileURL)
 			}
 		}
@@ -242,6 +271,11 @@ func check(base, head, committees map[list][]person, generated bool) []problem {
 		return cmp.Or(cmp.Compare(a.line, b.line), cmp.Compare(a.text, b.text))
 	})
 	return problems
+}
+
+// edited reports whether a value is not one of the known ones, if there are any.
+func edited(known []string, value string) bool {
+	return len(known) > 0 && !slices.Contains(known, value)
 }
 
 // sameLeaders reports whether two lists hold the same people for the same terms.
