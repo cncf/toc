@@ -2,15 +2,31 @@
 
 This document outlines the process for updating the README files located in the [tags](https://github.com/cncf/toc/tree/main/tags) and [toc_subprojects](https://github.com/cncf/toc/tree/main/toc_subprojects) directories. These README files are automatically generated and updated based on the content of the [`tags.yaml`](https://github.com/cncf/toc/blob/main/tags.yaml) file.
 
-## **The Single Source of Truth: `tags.yaml`**
+## **Where to Make a Change**
 
-The `tags.yaml` file serves as the central source of information for generating and updating the README files for both TAGs and TOC SubProjects. To modify the content of these READMEs, you **must** update the `tags.yaml` file directly.
+The README files for both TAGs and TOC SubProjects are generated from the `tags.yaml` file. The leaders of the TAGs are copied to `tags.yaml` from another file, so where to make a change depends on what it is:
+
+| What changes | Where to change it |
+| --- | --- |
+| Chairs, tech leads and TOC liaisons of a TAG, and their terms | [`committees.yaml`](https://github.com/cncf/.project/blob/main/committees.yaml) in `cncf/.project` |
+| The name or company of one of these people | Their [LFX profile](https://openprofile.dev/) |
+| Everything else, including the leads and TOC liaisons of subprojects | [`tags.yaml`](https://github.com/cncf/toc/blob/main/tags.yaml) in this repository |
+
+## **How to Change the Leaders of a TAG:**
+
+1.  **Create a PR for [`committees.yaml`](https://github.com/cncf/.project/blob/main/committees.yaml).** The [schema reference](https://github.com/cncf/automation/blob/main/utilities/dot-project/SCHEMA.md#committeesyaml) explains the format. If someone steps down, move them to a team named `emeritus-chairs` or `emeritus-tech-leads` with `emeritus: true`.
+
+2.  **Follow the tracking issue.** Once the PR is merged, automation opens an issue in `cncf/.project` that links the PRs for `tags.yaml` and the other files that list the leaders. These PRs need to be reviewed and merged too.
+
+A PR that changes these leaders directly in `tags.yaml` fails a check, unless `committees.yaml` already has the same change.
+
+The TOC members, alternates and liaisons in the [main README](../README.md) are also changed in `committees.yaml`. Automation then updates the TOC and TAG `OWNERS` files as well, and adds former leaders to `EMERITUS.md` and `tags/emeritus_leaders.md`.
 
 ## **Who can Update:**
 
 Anyone can create a pull request in the `cncf/toc` repository, only TOC members can review and merge changes to the `tags.yaml` file.
 
-## **How to Update:**
+## **How to Update `tags.yaml`:**
 
 1.  **Locate the `tags.yaml` file:** This file is located at the root of the `cncf/toc` repository: [https://github.com/cncf/toc/blob/main/tags.yaml](https://github.com/cncf/toc/blob/main/tags.yaml).
 
@@ -36,4 +52,4 @@ The `github-project-automation` and `cncf-automation-bot` handle the automatic u
 
 ## **Key Takeaway:**
 
-To update the README files in the `tags` and `toc_subprojects` directories, your PR **must only include modifications to the `tags.yaml` file**. The automation will then take care of generating and updating the corresponding README files.
+To update the README files in the `tags` and `toc_subprojects` directories, change the leaders of a TAG in `committees.yaml` and everything else in `tags.yaml`. A PR for `tags.yaml` **must only include modifications to that file**. The automation will then take care of generating and updating the corresponding README files.

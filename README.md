@@ -9,6 +9,8 @@ The CNCF TOC is the technical governing body of the CNCF. It admits and oversees
 ## TOC Technical Vision
 The technical direction of the ecosystem is problem-centric. We encourage and support our projects to solve problems faced by adopters, to build the right ecosystem for innovation and embrace changes in the broader technical landscape. To exercise and increase the expertise within the technical community to compose solutions that stand the test of time.
 
+<!-- The TOC Members, TOC Alternates and TAG / TCG Liaisons below are changed in https://github.com/cncf/.project/blob/main/committees.yaml -->
+
 ## TOC Members
 
 * **Ahmed Bebars** (term: 2 years - start date: 5/12/2026 - 5/12/2028) [EndUser-appointed]
@@ -120,4 +122,9 @@ These Technical Advisory Groups have been spun down and replaced with new Techni
 
 ### Updating TAG or SubProject README files
 
-To modify the README files for individual TAGs or TOC SubProjects, please **do not edit them directly**. Instead, the source of truth for these files is the [`tags.yaml`](https://github.com/cncf/toc/blob/main/tags.yaml) file. To understand the process for updating these READMEs by modifying `tags.yaml`, please refer to the [Updating TOC TAG and SubProject README Files document](./generator/updating-tag-and-toc=subproject-readme-files.md).
+The README files for individual TAGs and SubProjects are generated, so please **do not edit them directly**. Make the change in one of these files instead:
+
+* [`committees.yaml`](https://github.com/cncf/.project/blob/main/committees.yaml) in `cncf/.project` for the chairs, tech leads and TOC liaisons of the TAGs. The TOC members, alternates and liaisons on this page are changed there too.
+* [`tags.yaml`](https://github.com/cncf/toc/blob/main/tags.yaml) for everything else, including the leads of SubProjects.
+
+For the steps, please refer to the [Updating TOC TAG and SubProject README Files document](./generator/updating-tag-and-toc=subproject-readme-files.md).
