@@ -4,8 +4,8 @@ Technical chapter: [Chapter 02](../02_Protocol_and_Communication_Interoperabilit
 Stream owner: Moeez Khan (@MuhammadMoeezKhan), Independent; volunteered in `#initiative-distributed-agentic-systems` on November 5, 2026, lazy consensus to November 9
 Team: Moeez Khan (@MuhammadMoeezKhan), owner, confirmed; Aman Singh (@amansinghoriginal), contributor, confirmed; three contributor seats open (see section 2)
 Status: scoping
-Last updated: 2026-11-28
-Next walkthrough: December 3, 2026 session
+Last updated: 2026-12-15
+Next walkthrough: December 17, 2026 session
 
 ## 1. Purpose and intended outcome
 
@@ -55,17 +55,17 @@ Only people who have agreed are listed, by GitHub handle so they are notified of
   - Gateway (chapter 03): protocol describes what each specification says about streams, sessions, headers, reconnection, and errors; gateway leads on routing, affinity, retries, timeouts, drain, and proxy behavior (as proposed in #2378). MCP 2026-07-28's removal of `Mcp-Session-Id` and its new `Mcp-Method` and `Mcp-Name` headers affect both chapters.
   - Runtime (chapter 04): runtime leads on who registers and deregisters an agent as Pods come and go; protocol covers what registration metadata contains and how clients learn it changed.
   - State (chapter 05): state leads on durable deduplication and checkpoints; protocol covers what each protocol offers for duplicate detection and retries (for example, A2A `messageId` and MCP request re-issue rules).
-  - Governance (chapter 06): governance leads on identity, authorization enforcement, and per-call evidence (6a); protocol covers the security schemes, card signing, and mandates the specifications define.
+  - Governance (chapter 06): governance leads on identity, authorization enforcement, and per-call evidence (6a); protocol covers the security schemes, card signing, and mandates the specifications define. AP2 is covered as a note on the authorization rows of the comparison rather than its own section, because it is in scope only as signed proof, carried with a call, that an agent was authorized to act. Delegation of a payment from one agent to another is out of scope in AP2 0.2 and is not covered here.
 
 | Priority | Question to answer | Intended output | Contributor |
 |---|---|---|---|
 | v0.1 | Which problems do MCP, A2A and AP2 address, and where do their contracts stop? | Responsibility comparison with pinned versions | Moeez (MCP); help needed for A2A and AP2 |
 | v0.1 | How are capabilities registered, discovered, and kept current in a cluster, and what happens when that information is stale or the registry is unavailable? | Discovery patterns and failure considerations | Help needed (registry and naming) |
+| v0.1 | Which identifier ties an Agent Card or MCP server metadata to the workload that serves it, so that a runtime inventory record and the card can be joined without a separate declaration step? Neither A2A 1.0 nor MCP ties a card to a Pod or workload today. | Identifier guidance, agreed with chapter 06's runtime inventory (6c, [#2388](https://github.com/cncf/toc/pull/2388)) | Moeez, with governance (6c) |
 | v0.1 | Where are payload schemas and protocol versions validated, and what does each placement cost? | Validation decision guidance | To agree |
 | v0.1 | How does each protocol represent errors, interrupted work, and outcomes that are unknown after a lost response, and what must the platform add? | Failure representation comparison (the stream's shared-scenario question) | Moeez |
 | v0.1 | Which interoperability needs remain unmet by the specifications and current integrations? | Evidence-backed findings for chapter 08 | All |
 | Later | How do naming, trust, and discovery work across clusters and organizations? | Extension questions and evidence needs | Help needed |
-| Later | How does delegated authorization behave when one agent delegates a payment to another? (AP2 0.2 leaves agent-to-agent delegation out of scope.) | Investigation | Help needed |
 
 ## 4. Starting knowledge and sources
 
@@ -81,8 +81,7 @@ Only people who have agreed are listed, by GitHub handle so they are notified of
 | [AGNTCY Directory](https://github.com/agntcy/dir) and [OASF](https://github.com/agntcy/oasf) | Distributed announce and discovery; agent record schema | A second registry approach to compare | Directory v1.8.0, October 15, 2026; OASF 1.1.0, July 10, 2026; not yet reviewed in depth |
 | [Kubernetes Services and DNS](https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/) | Endpoint discovery | Baseline for what the cluster already provides | Endpoint, not capability, discovery |
 | [kagent](https://github.com/kagent-dev/kagent) | `Agent` and `RemoteMCPServer` custom resources | One Kubernetes-native registration pattern | v1.0.0, November 9, 2026; one implementation among several, not an endorsement |
-| [Kubeflow agentic RAG write-up](https://github.com/cncf/endusers/issues/2114) | MCP tools and A2A routing behind a gateway on Kubernetes | Practitioner evidence for discovery, validation, and gateway placement | Documented by its authors as deployed; not verified by this stream |
-| [agent-fault-lab](https://github.com/MuhammadMoeezKhan/agent-fault-lab) | Replayable fault scenarios for MCP tool calls (lost response after commit, timeouts) | One test surface for the failure representation question | Maintained by the stream owner; one test surface, not the basis for any recommendation |
+| [Kubeflow agentic RAG write-up](https://github.com/cncf/endusers/issues/2114) | MCP tools and A2A routing behind a gateway on Kubernetes | Practitioner evidence for discovery, validation, and gateway placement | Pending: still a draft for community review, so it is used as a use case only once its authors publish it as a production system |
 
 - Which Agentic Standards recommendations apply, and what are we adding? The Standards ask teams to standardize tool access protocols, validate payloads with JSON Schema, Protobuf or OpenAPI, use Kubernetes-native DNS, service mesh, or purpose-built registries for discovery, consider static or multicast registration when air-gapped, and use a verifiable naming system such as ANS. This chapter adds which specification versions provide what, where in a cluster validation and discovery run, how discovery stays current and fails, and how failures and unknown outcomes are represented across protocols.
 - What do Kubernetes and existing projects already provide? Endpoint discovery (Services, DNS, EndpointSlices), workload identity and mTLS through service meshes, and custom resources for declaring agents and tool servers. Still uncertain: capability metadata freshness, cross-namespace discovery policy, and who checks that declared capabilities match behavior.
