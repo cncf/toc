@@ -57,6 +57,15 @@ jobs:
           git fetch origin main
           git checkout -B $BRANCH_NAME origin/main
           cp /tmp/tags.yaml tags.yaml
+          # Leaders are changed in committees.yaml. If they are changed here, stop and
+          # leave the PR open, so that its author can correct it.
+          git show origin/main:tags.yaml > /tmp/base.yaml
+          curl -fsSL --retry 5 --retry-all-errors -o /tmp/committees.yaml \
+            https://raw.githubusercontent.com/cncf/.project/main/committees.yaml
+          if ! go run ./generator/leadership_check -base /tmp/base.yaml -committees /tmp/committees.yaml; then
+            echo "::error::Correct the TAG leaders in this PR. If it does not change any, merge main into its branch."
+            exit 1
+          fi
           cd generator
           go run readme_app.go
           cd ..

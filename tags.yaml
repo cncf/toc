@@ -1,3 +1,11 @@
+# The README files of the TAGs and the subprojects are generated from this file.
+#
+# The chairs, tech leads and TOC liaisons of the TAGs are changed in committees.yaml:
+# https://github.com/cncf/.project/blob/main/committees.yaml
+# A PR that changes them here fails a check, unless committees.yaml already has the
+# change. Their names and companies come from their LFX profiles.
+#
+# Everything else is changed here, including the leaders and TOC liaisons of subprojects.
 tags: # Technical Advisory Groups
   - dir: tag-developer-experience # TAG Developer Experience
     name: TAG Developer Experience
