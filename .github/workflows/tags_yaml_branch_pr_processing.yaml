@@ -4,7 +4,7 @@ on:
   # Not pull_request_target, which GitHub blocks in public repositories by default.
   # update-readme-local does not need it: it only runs for branches in this repository.
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, edited] # edited: the base branch may have changed
     branches:
       - main
     paths:
@@ -15,6 +15,8 @@ permissions:
   contents: read
 
 jobs:
+  # This catches mistakes. It does not stop someone who wants to get around it: a PR can
+  # change the check itself, and only reviewers would notice.
   check-leadership:
     name: Check TAG leadership
     runs-on: ubuntu-latest
@@ -23,7 +25,7 @@ jobs:
       - name: Checkout PR merged into main
         uses: actions/checkout@v7
         with:
-          fetch-depth: 2 # HEAD^1 is main
+          fetch-depth: 0 # HEAD^1 is main, HEAD^2 is the PR
           persist-credentials: false
 
       - name: Set up Go
@@ -35,28 +37,38 @@ jobs:
         run: go test ./generator/leadership_check
 
       - name: Compare leaders with committees.yaml
-        env:
-          # cncf-pr-bot opens the PRs that copy committees.yaml to tags.yaml.
-          GENERATED: ${{ github.event.pull_request.user.login == 'cncf-pr-bot[bot]' }}
         run: |
           git show HEAD^1:tags.yaml > "$RUNNER_TEMP/base.yaml"
           curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/committees.yaml" \
             https://raw.githubusercontent.com/cncf/.project/main/committees.yaml
-          go run ./generator/leadership_check -generated="$GENERATED" \
+
+          # Automation may change names and companies. Compare them with its latest commit
+          # in the PR, so that later edits by hand are still found.
+          generated=$(git log -1 --format=%H --author='^cncf-pr-bot\[bot\] ' HEAD^1..HEAD^2)
+          if [ -n "$generated" ]; then
+            git show "$generated:tags.yaml" > "$RUNNER_TEMP/generated.yaml"
+            set -- -generated "$RUNNER_TEMP/generated.yaml"
+          fi
+          go run ./generator/leadership_check "$@" \
             -base "$RUNNER_TEMP/base.yaml" -committees "$RUNNER_TEMP/committees.yaml"
 
   update-readme-local:
     needs: check-leadership
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    # A new title or description changes nothing in the README files.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      (github.event.action != 'edited' || github.event.changes.base != null)
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
-      - name: Checkout PR branch
+      # Not the branch, which may have newer commits that are not checked yet. The push
+      # below is refused then, and the run for the newer commit takes over.
+      - name: Checkout the checked commit
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -83,7 +95,7 @@ jobs:
           git add .
           if [ -n "$(git status --porcelain)" ]; then
             git commit -sm "Update README based on tags.yaml changes"
-            git push origin "HEAD:$HEAD_REF"
+            git push origin "HEAD:refs/heads/$HEAD_REF"
           else
             echo "No changes to commit"
           fi

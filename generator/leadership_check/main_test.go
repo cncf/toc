@@ -42,7 +42,10 @@ committees:
     teams:
       - name: chairs
         members:
-          - {github: bo, start: 2026-06-09, end: 2028-06-30}
+          - {github: pia, start: 2026-06-09, end: 2028-06-30}
+      - name: tech-leads
+        members:
+          - {github: tina, start: 2026-06-09, end: 2028-06-30}
 `
 
 // The chairs match committees.yaml. The tech leads and the liaisons are behind.
@@ -99,6 +102,13 @@ const newTAG = `  - dir: tag-blue
 toc_subprojects:
 `
 
+// pia is a tech lead of tag-red, and tina is one of its liaisons. Both get a role in
+// tag-blue.
+const (
+	newChair    = `chairs: [{github: pia, name: Pia, term: {start: "2026-06-09", end: "2028-06-30"}}]`
+	newTechLead = `tech_leads: [{github: tina, name: Tina, company: Acme, term: {start: "2026-06-09", end: "2028-06-30"}}]`
+)
+
 func TestCheck(t *testing.T) {
 	const (
 		wantTechLeads = `        - github: theo
@@ -125,7 +135,7 @@ func TestCheck(t *testing.T) {
 	for _, tc := range []struct {
 		name      string
 		change    []string // pairs of old and new text
-		generated bool
+		generated []string // the same, for what automation wrote
 		want      []string
 	}{
 		{name: "nothing changed"},
@@ -137,7 +147,7 @@ func TestCheck(t *testing.T) {
 		{
 			name:   "chair added",
 			change: []string{"      chairs:\n        - github: cleo", "      chairs:\n        - github: zoe\n        - github: cleo"},
-			want:   []string{`5: tag-red, chairs: committees.yaml does not list "zoe" here.`},
+			want:   []string{`5: tag-red, chairs: committees.yaml does not list "zoe" here. Change https://github.com/cncf/.project/blob/main/committees.yaml first.`},
 		},
 		{
 			name:   "former chair added",
@@ -188,22 +198,41 @@ func TestCheck(t *testing.T) {
 			change: []string{"name: Tina", "name: Tina T."},
 			want:   []string{`30: tag-red, TOC liaisons: the name and company of "tina" come from their LFX profile.`},
 		},
-		{name: "company changed by automation", change: []string{"Acme", "Initech"}, generated: true},
+		{name: "company changed by automation", change: []string{"Acme", "Initech"}, generated: []string{"Acme", "Initech"}},
+		{
+			name:      "company changed after automation",
+			change:    []string{"Acme", "Hooli"},
+			generated: []string{"Acme", "Initech"},
+			want:      []string{`5: tag-red, chairs: the name and company of "cleo" come from their LFX profile.`},
+		},
 		{
 			name:      "automation is behind",
 			change:    []string{`"2028-06-30"`, `"2030-06-30"`},
-			generated: true,
+			generated: []string{`"2028-06-30"`, `"2030-06-30"`},
 			want:      []string{`5: tag-red, chairs: committees.yaml has the term "2026-06-09" to "2028-06-30" for "cleo". It changed after this pull request was generated.`},
+		},
+		{
+			name:      "term changed after automation",
+			change:    []string{`"2028-06-30"`, `"2030-06-30"`, "Acme", "Initech"},
+			generated: []string{"Acme", "Initech"},
+			want:      []string{`5: tag-red, chairs: committees.yaml has the term "2026-06-09" to "2028-06-30" for "cleo". Change https://github.com/`},
 		},
 		{name: "new TAG without leaders", change: []string{"toc_subprojects:\n", newTAG}},
 		{
 			name:   "new TAG with other leaders",
 			change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", "chairs: [{github: zoe}]", 1)},
 			want: []string{
-				`45: tag-blue, chairs: committees.yaml also lists "bo" here.`,
+				`45: tag-blue, chairs: committees.yaml also lists "pia" here.`,
 				`45: tag-blue, chairs: committees.yaml does not list "zoe" here.`,
 			},
 		},
+		{name: "known leader in a new role", change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", newChair, 1)}},
+		{
+			name:   "known leader renamed in a new role",
+			change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", strings.Replace(newChair, "Pia", "Pia P.", 1), 1)},
+			want:   []string{`45: tag-blue, chairs: the name and company of "pia" come from their LFX profile.`},
+		},
+		{name: "liaison becomes a tech lead", change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "tech_leads:", newTechLead, 1)}},
 		{name: "TAG removed after committees.yaml", change: []string{oldTAG, ""}},
 		{
 			name:   "TAG removed before committees.yaml",
@@ -222,13 +251,11 @@ func TestCheck(t *testing.T) {
 		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			for i := 0; i < len(tc.change); i += 2 {
-				if strings.Count(tagsYAML, tc.change[i]) != 1 {
-					t.Fatalf("%q is not in the fixture exactly once", tc.change[i])
-				}
+			var generated lists
+			if tc.generated != nil {
+				generated = parse(t, edit(t, tc.generated), parseTags)
 			}
-			head := strings.NewReplacer(tc.change...).Replace(tagsYAML)
-			got := check(parse(t, tagsYAML, parseTags), parse(t, head, parseTags), parse(t, committeesYAML, parseCommittees), tc.generated)
+			got := check(parse(t, tagsYAML, parseTags), parse(t, edit(t, tc.change), parseTags), parse(t, committeesYAML, parseCommittees), generated)
 			if len(got) != len(tc.want) {
 				t.Errorf("got %d problems, want %d", len(got), len(tc.want))
 			}
@@ -242,19 +269,30 @@ func TestCheck(t *testing.T) {
 	}
 }
 
-func parse(t *testing.T, text string, f func([]byte) (map[list][]person, error)) map[list][]person {
+// edit applies pairs of old and new text to the fixture.
+func edit(t *testing.T, pairs []string) string {
 	t.Helper()
-	lists, err := f([]byte(text))
+	for i := 0; i < len(pairs); i += 2 {
+		if strings.Count(tagsYAML, pairs[i]) != 1 {
+			t.Fatalf("%q is not in the fixture exactly once", pairs[i])
+		}
+	}
+	return strings.NewReplacer(pairs...).Replace(tagsYAML)
+}
+
+func parse(t *testing.T, text string, f func([]byte) (lists, error)) lists {
+	t.Helper()
+	out, err := f([]byte(text))
 	if err != nil {
 		t.Fatal(err)
 	}
-	return lists
+	return out
 }
 
 func TestUnusableFiles(t *testing.T) {
 	for name, tc := range map[string]struct {
 		text  string
-		parse func([]byte) (map[list][]person, error)
+		parse func([]byte) (lists, error)
 	}{
 		"empty tags.yaml":           {"", parseTags},
 		"no TAGs":                   {"tags: []", parseTags},
