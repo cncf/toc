@@ -6,7 +6,7 @@ This folder contains a Go program (`readme_app.go`) that automates the generatio
 
 The primary goals of this program are to:
 
-* **Centralize Data:** Maintain all TAG and TOC Subproject information in a single, authoritative source (`tags.yaml`).
+* **Centralize Data:** Keep all TAG and TOC Subproject information for the README files in a single file (`tags.yaml`).
 * **Automate README Creation:** Generate consistent and up-to-date README files, reducing manual effort and potential inconsistencies.
 * **Streamline Updates:** Simplify the process of updating TAG and TOC Subproject information.
 
@@ -22,7 +22,8 @@ The primary goals of this program are to:
         * Contact information (Slack, mailing lists)
         * Subprojects
         * Charter link
-    * **All updates** to TAG and TOC Subproject information should be made in this file.
+    * The chairs, tech leads and TOC liaisons of the TAGs are copied to this file from [`committees.yaml`](https://github.com/cncf/.project/blob/main/committees.yaml) in `cncf/.project`, so they are changed there.
+    * **All other updates** to TAG and TOC Subproject information should be made in `tags.yaml`.
 
 2.  **README Generation with `readme_app.go`:**
 
@@ -42,7 +43,7 @@ The process for updating README files is automated using a GitHub workflow, with
 
 1.  **Modify `tags.yaml`:** Make the necessary changes to the TAG or TOC Subproject entry in the `tags.yaml` file.
 2.  **Create a Pull Request (PR):** Submit a PR with your changes to the `tags.yaml` file.
-3.  **Automation Triggered:** The GitHub workflow is triggered by the PR. This workflow runs the `readme_app.go` program.
+3.  **Automation Triggered:** The GitHub workflow is triggered by the PR. This workflow first [checks](leadership_check/main.go) that the leaders of the TAGs are unchanged or match `committees.yaml`, and then runs the `readme_app.go` program.
 4.  **READMEs Updated:** The program generates the updated README files.
 5.  **Handling PRs:**
     * **PR from a Local Branch:** If the PR comes from a branch within the same repository, the automation will add a new commit to the PR, containing the updated README files.
@@ -81,9 +82,8 @@ tags:
       slack: "#example-tag"
       mailing_list: "tag-example@lists.cncf.io"
       toc_liaison:
-        name: "TOC Person"
-        github: "tocperson"
-        company: "TOC"
+        - name: "TOC Person"
+          github: "tocperson"
     tag_subprojects:
       - name: "Example Subproject"
         contact:
@@ -115,7 +115,6 @@ toc_subprojects:
       slack: "#toc-subproject-example"
       mailing_list: "toc-subproject-example@lists.cncf.io"
       toc_liaison:
-        name: "TOC Person"
-        github: "tocperson"
-        company: "TOC"
+        - name: "TOC Person"
+          github: "tocperson"
     charter_link: "[https://github.com/cncf/toc-subproject-example/blob/main/charter.md](https://github.com/cncf/toc-subproject-example/blob/main/charter.md)"
