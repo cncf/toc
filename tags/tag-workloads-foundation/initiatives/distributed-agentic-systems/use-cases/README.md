@@ -14,4 +14,4 @@ Rules from the terms of reference apply: a use case can name the projects and pr
 
 | Use case | Submitted by | Streams touched | Status |
 |---|---|---|---|
-| (none yet) | | | |
+| [Radiolaria order recovery](./radiolaria-order-recovery.md) | @AAkhtanin | Protocol, gateway, runtime, state, governance | running in test |
