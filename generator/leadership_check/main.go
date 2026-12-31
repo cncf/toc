@@ -98,16 +98,22 @@ func find(people []person, github string) (person, bool) {
 	return people[i], true
 }
 
-// entries returns every entry of a person as a leader, or as a liaison. The two
-// are kept apart because liaisons have no company.
-func (ls lists) entries(github string, liaison bool) []person {
-	var out []person
-	for l, people := range ls {
-		if p, ok := find(people, github); ok && (l.role == liaisons) == liaison {
-			out = append(out, p)
+// known returns the names that a person has in any list of the files, and the
+// companies that they have as a liaison or as a leader. Liaisons have no company.
+func known(github string, liaison bool, files ...lists) (names, companies []string) {
+	for _, file := range files {
+		for l, people := range file {
+			p, ok := find(people, github)
+			if !ok {
+				continue
+			}
+			names = append(names, p.Name)
+			if (l.role == liaisons) == liaison {
+				companies = append(companies, p.Company)
+			}
 		}
 	}
-	return out
+	return names, companies
 }
 
 func load(path string, parse func([]byte) (lists, error)) (lists, error) {
@@ -255,10 +261,8 @@ func check(base, head, committees, generated lists) []problem {
 		// committees.yaml has no names and companies, so those of a new leader
 		// cannot be checked. Automation corrects them with its next update.
 		for _, p := range people {
-			liaison := l.role == liaisons
-			known := append(base.entries(p.GitHub, liaison), generated.entries(p.GitHub, liaison)...)
-			same := func(k person) bool { return k.Name == p.Name && k.Company == p.Company }
-			if len(known) > 0 && !slices.ContainsFunc(known, same) {
+			names, companies := known(p.GitHub, l.role == liaisons, base, generated)
+			if edited(names, p.Name) || edited(companies, p.Company) {
 				report(l, p.line, "the name and company of %q come from their LFX profile. Change them at %s.", p.GitHub, profileURL)
 			}
 		}
@@ -267,6 +271,11 @@ func check(base, head, committees, generated lists) []problem {
 		return cmp.Or(cmp.Compare(a.line, b.line), cmp.Compare(a.text, b.text))
 	})
 	return problems
+}
+
+// edited reports whether a value is not one of the known ones, if there are any.
+func edited(known []string, value string) bool {
+	return len(known) > 0 && !slices.Contains(known, value)
 }
 
 // sameLeaders reports whether two lists hold the same people for the same terms.

@@ -18,6 +18,7 @@ committees:
       - name: alternates
         members:
           - {github: Abe, liaison: [tag-red, tcg-green], start: 2026-05-12, end: 2027-05-12}
+          - {github: otto, liaison: [tag-blue], start: 2026-05-12, end: 2027-05-12}
       - name: emeritus
         emeritus: true
         members:
@@ -89,24 +90,29 @@ const tagsYAML = `tags:
   - dir: tag-old
     leadership:
       chairs:
-        - github: otto
-          name: Otto
+        - {github: otto, name: Otto, company: Olde}
+      tech_leads:
 toc_subprojects:
   - dir: mentoring
 `
 
-const newTAG = `  - dir: tag-blue
+// addTAG returns the change that adds tag-blue, with pairs of changes to its text.
+func addTAG(pairs ...string) []string {
+	return []string{"toc_subprojects:\n", strings.NewReplacer(pairs...).Replace(`  - dir: tag-blue
     leadership:
       chairs: []
-      tech_leads:
+      tech_leads: []
+    contact:
+      toc_liaison: []
 toc_subprojects:
-`
+`)}
+}
 
-// pia is a tech lead of tag-red, and tina is one of its liaisons. Both get a role in
-// tag-blue.
+// Three people who have another role in the other TAGs.
 const (
 	newChair    = `chairs: [{github: pia, name: Pia, term: {start: "2026-06-09", end: "2028-06-30"}}]`
 	newTechLead = `tech_leads: [{github: tina, name: Tina, company: Acme, term: {start: "2026-06-09", end: "2028-06-30"}}]`
+	newLiaison  = `toc_liaison: [{github: otto, name: Otto}]`
 )
 
 func TestCheck(t *testing.T) {
@@ -125,8 +131,8 @@ func TestCheck(t *testing.T) {
 		oldTAG = `  - dir: tag-old
     leadership:
       chairs:
-        - github: otto
-          name: Otto
+        - {github: otto, name: Otto, company: Olde}
+      tech_leads:
 `
 	)
 	theo := tagsYAML[strings.Index(tagsYAML, "        - github: theo"):strings.Index(tagsYAML, "        - github: pia")]
@@ -217,22 +223,31 @@ func TestCheck(t *testing.T) {
 			generated: []string{"Acme", "Initech"},
 			want:      []string{`5: tag-red, chairs: committees.yaml has the term "2026-06-09" to "2028-06-30" for "cleo". Change https://github.com/`},
 		},
-		{name: "new TAG without leaders", change: []string{"toc_subprojects:\n", newTAG}},
+		{name: "automation undone by hand", generated: []string{"Acme", "Initech"}},
+		{name: "new TAG without leaders", change: addTAG()},
 		{
 			name:   "new TAG with other leaders",
-			change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", "chairs: [{github: zoe}]", 1)},
+			change: addTAG("chairs: []", "chairs: [{github: zoe}]"),
 			want: []string{
 				`45: tag-blue, chairs: committees.yaml also lists "pia" here.`,
 				`45: tag-blue, chairs: committees.yaml does not list "zoe" here.`,
 			},
 		},
-		{name: "known leader in a new role", change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", newChair, 1)}},
 		{
-			name:   "known leader renamed in a new role",
-			change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "chairs: []", strings.Replace(newChair, "Pia", "Pia P.", 1), 1)},
-			want:   []string{`45: tag-blue, chairs: the name and company of "pia" come from their LFX profile.`},
+			name:   "known people in new roles",
+			change: addTAG("chairs: []", newChair, "tech_leads: []", newTechLead, "toc_liaison: []", newLiaison),
 		},
-		{name: "liaison becomes a tech lead", change: []string{"toc_subprojects:\n", strings.Replace(newTAG, "tech_leads:", newTechLead, 1)}},
+		{
+			name: "known people renamed in new roles",
+			change: addTAG("chairs: []", strings.Replace(newChair, "Pia", "Pia P.", 1),
+				"tech_leads: []", strings.Replace(newTechLead, "Tina", "Tina T.", 1),
+				"toc_liaison: []", strings.Replace(newLiaison, "Otto", "Otto O.", 1)),
+			want: []string{
+				`45: tag-blue, chairs: the name and company of "pia" come from their LFX profile.`,
+				`46: tag-blue, tech leads: the name and company of "tina" come from their LFX profile.`,
+				`48: tag-blue, TOC liaisons: the name and company of "otto" come from their LFX profile.`,
+			},
+		},
 		{name: "TAG removed after committees.yaml", change: []string{oldTAG, ""}},
 		{
 			name:   "TAG removed before committees.yaml",
